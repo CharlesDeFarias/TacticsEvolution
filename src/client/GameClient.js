@@ -269,6 +269,22 @@ export default class GameClient extends Client {
         throw error;
       });
   }
+  getCampaign() {
+    return this._server.requestAuthorized(this.name, 'getCampaign')
+      .catch(error => {
+        if (error === 'Connection reset')
+          return this.getCampaign();
+        throw error;
+      });
+  }
+  completeCampaignMission(missionId, playerUnits) {
+    return this._server.requestAuthorized(this.name, 'completeCampaignMission', [ missionId, playerUnits ])
+      .catch(error => {
+        if (error === 'Connection reset')
+          return this.completeCampaignMission(missionId, playerUnits);
+        throw error;
+      });
+  }
   getPlayersAvatar(playerIds) {
     return this._server.requestAuthorized(this.name, 'getPlayersAvatar', [ playerIds ])
       .catch(error => {
