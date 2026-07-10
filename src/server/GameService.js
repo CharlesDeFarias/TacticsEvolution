@@ -12,6 +12,7 @@ import Player from '#models/Player.js';
 import PlayerStats from '#models/PlayerStats.js';
 import { search } from '#utils/jsQuery.js';
 import seqAsync from '#utils/seqAsync.js';
+import { availableMissionIds, validateLoadout, rewardsFor } from '#server/campaign/logic.js';
 
 import serializer, { unionType } from '#utils/serializer.js';
 
@@ -77,6 +78,9 @@ export default class GameService extends Service {
         getMyAvatarList: [],
         getMyUnitList: [],
         getPlayersAvatar: ['uuid[]'],
+
+        getCampaign: [],
+        completeCampaignMission: [ 'string', 'any' ],
       },
       events: {
         'playerRequest:accept': ['game:group', 'Date'],
@@ -899,6 +903,48 @@ export default class GameService extends Service {
     const playerAvatars = await this.data.getPlayerAvatars(player);
 
     return playerAvatars.listUnits;
+  }
+  async onGetCampaignRequest(client) {
+    if (!GameSession.cache.has(client.id))
+      throw new ServerError(401, 'Authorization is required');
+    const player = GameSession.cache.get(client.id).player;
+    const campaign = this.data.getCampaign();
+    const playerCampaign = await this.data.getPlayerCampaign(player);
+    const playerAvatars = await this.data.getPlayerAvatars(player);
+
+    return {
+      missions: [ ...campaign.values() ],
+      cleared: [ ...playerCampaign.listCleared ],
+      units: playerAvatars.listUnits,
+    };
+  }
+  async onCompleteCampaignMissionRequest(client, missionId, playerUnits) {
+    if (!GameSession.cache.has(client.id))
+      throw new ServerError(401, 'Authorization is required');
+    const player = GameSession.cache.get(client.id).player;
+    const campaign = this.data.getCampaign();
+    const mission = campaign.get(missionId);
+    if (!mission)
+      throw new ServerError(404, 'No such mission');
+
+    const playerCampaign = await this.data.getPlayerCampaign(player);
+    if (!availableMissionIds(campaign, playerCampaign.clearedIds).has(missionId))
+      throw new ServerError(403, 'This mission is locked');
+
+    const playerAvatars = await this.data.getPlayerAvatars(player);
+    try {
+      validateLoadout(mission, playerUnits, playerAvatars.listUnits);
+    } catch (error) {
+      throw new ServerError(error.code ?? 400, error.message);
+    }
+
+    const { firstClear } = playerCampaign.recordClear(missionId);
+    const granted = rewardsFor(mission, firstClear);
+    for (const grant of granted)
+      for (let i = 0; i < grant.count; i++)
+        playerAvatars.addUnit(grant.unit);
+
+    return { firstClear, granted, cleared: [ ...playerCampaign.listCleared ] };
   }
   async onGetPlayersAvatarRequest(client, playerIds) {
     return this.data.listPlayersAvatar(playerIds);
