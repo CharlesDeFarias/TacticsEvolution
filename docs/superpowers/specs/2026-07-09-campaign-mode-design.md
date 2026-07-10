@@ -163,8 +163,10 @@ rest of the game. Screen loop: **map → briefing → battle → victory/rewards
 
 ## Error handling
 
-- **Server down / offline mid-battle** — battle finishes (it's local); completion report
-  queues in localStorage and retries on reconnect until acknowledged.
+- **Server down / offline mid-battle** — battle finishes (it's local). MVP as shipped:
+  the failure surfaces as an honest "victory could not be saved" popup (server state is
+  authoritative; the player replays the mission). A localStorage retry queue that
+  resubmits on reconnect is deferred to a later phase.
 - **Invalid/tampered completion** — rejected loudly and logged; mission stays unclear.
   No partial states.
 - **Malformed `campaign.json`** — server fails fast at boot with a line-level error
