@@ -863,6 +863,7 @@ export default class SetBuilder extends Modal {
   }
   _onCancel(event) {
     const cancel = () => {
+      this.isCancelled = true;
       this._onReset(event);
       this.hide();
     };
@@ -871,6 +872,14 @@ export default class SetBuilder extends Modal {
       return;
 
     event.preventDefault();
+    /*
+     * Modal._emitCancel set isCancelled=true before emitting this event, but
+     * we just aborted the cancel.  Un-mark it so that keeping editing (via
+     * the "No" button or dismissing the confirm popup) followed by Save does
+     * not leave the modal reporting itself as cancelled.  The "Yes" path
+     * re-marks it in cancel() above.
+     */
+    this.isCancelled = false;
 
     popup({
       message: 'The changes you made will be lost.  Are you sure?',
