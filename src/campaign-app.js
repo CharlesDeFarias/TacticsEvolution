@@ -251,9 +251,10 @@ function showBriefing(mission) {
 }
 
 /*
- * Interim behavior until the Task 10 squad picker: the mission's required
- * units are joined by owned units (in unlock order) until freeSlots is full.
- * Extras are assigned to open row-2 tiles, mirroring the scripted layouts.
+ * Quick-start loadout for the Fight button on semi/free missions: required
+ * units joined by owned units (unlock order) up to freeSlots, placed on open
+ * row-2 tiles. Coexists with buildSquad(), the curated path behind the
+ * "Build squad" button — Fight = fast default, Build squad = player's choice.
  */
 function buildAutoLoadout(mission) {
   const units = (mission.loadout.required ?? []).map(u => ({ ...u }));
