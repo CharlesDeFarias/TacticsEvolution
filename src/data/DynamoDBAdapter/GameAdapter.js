@@ -9,6 +9,8 @@ import Game from '#models/Game.js';
 import GameSummary from '#models/GameSummary.js';
 import GameSummaryList from '#models/GameSummaryList.js';
 import PlayerAvatars from '#models/PlayerAvatars.js';
+import PlayerCampaign from '#models/PlayerCampaign.js';
+import { indexCampaign } from '#server/campaign/logic.js';
 import PlayerStats from '#models/PlayerStats.js';
 import PlayerSets from '#models/PlayerSets.js';
 import TeamSet from '#models/TeamSet.js';
@@ -72,6 +74,11 @@ export default class extends DynamoDBAdapter {
             saver: '_savePlayerAvatars',
           },
         ],
+        [
+          'playerCampaign', {
+            saver: '_savePlayerCampaign',
+          },
+        ],
       ]),
 
       _gameTypes: null,
@@ -94,6 +101,8 @@ export default class extends DynamoDBAdapter {
     for (const gameType of this._gameTypes.values())
       if (!gameType.config.archived)
         this._teamSetCardinalities.set(gameType.id, await this._getTeamSetCardinality(gameType.id));
+
+    this._campaign = await this.getFile('campaign', data => indexCampaign(data));
 
     return super.bootstrap();
   }
@@ -343,6 +352,14 @@ export default class extends DynamoDBAdapter {
   async listPlayersAvatar(playerIds) {
     const playerAvatarsList = await Promise.all(playerIds.map(pId => this.getPlayerAvatars(null, pId)));
     return playerAvatarsList.map(pa => pa.avatar);
+  }
+
+  getCampaign() {
+    return this._campaign;
+  }
+  async getPlayerCampaign(player, playerId = null) {
+    playerId ??= player.id;
+    return this._getPlayerCampaign(player, playerId);
   }
 
   async searchPlayerGames(player, query) {
@@ -1481,6 +1498,44 @@ export default class extends DynamoDBAdapter {
       // Make sure player avatars expires after the player so add 1 week.
       // Add another month to avoid needing to refresh the TTL when nothing else changed.
       ttl: playerAvatars.ttl + (7 + 30) * 86400,
+    });
+  }
+
+  /*
+   * Player Campaign Management
+   */
+  async _getPlayerCampaign(player, playerId) {
+    const playerCampaign = await PlayerCampaign.cache.use(playerId ?? player.id, async playerId => {
+      const playerCampaign = await this.getItem({
+        id: playerId,
+        type: 'playerCampaign',
+        name: `player_${playerId}_campaign`,
+      }, { playerId }, () => PlayerCampaign.create(playerId));
+      playerCampaign.player = player;
+      playerCampaign.once('change', () => this.buffer.get('playerCampaign').add(playerId, playerCampaign));
+
+      if (!playerCampaign.isClean)
+        this.buffer.get('playerCampaign').add(playerId, playerCampaign);
+
+      return playerCampaign;
+    });
+
+    // The player may not be set if originally cached via a null-player lookup.
+    if (player && !playerCampaign.player)
+      playerCampaign.player = player;
+    return playerCampaign;
+  }
+  async _savePlayerCampaign(playerCampaign) {
+    const playerId = playerCampaign.playerId;
+    playerCampaign.once('change', () => this.buffer.get('playerCampaign').add(playerId, playerCampaign));
+
+    await this.putItem({
+      id: playerId,
+      type: 'playerCampaign',
+      data: playerCampaign,
+      // Make sure player campaign expires after the player so add 1 week.
+      // Add another month to avoid needing to refresh the TTL when nothing else changed.
+      ttl: playerCampaign.ttl + (7 + 30) * 86400,
     });
   }
 
