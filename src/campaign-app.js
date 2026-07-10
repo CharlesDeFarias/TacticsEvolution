@@ -199,7 +199,12 @@ function bindBriefing() {
       ? currentMission.loadout.units.map(u => ({ ...u }))
       : buildAutoLoadout(currentMission);
 
-    launchMission(playerUnits);
+    launchMission(playerUnits).catch(error => {
+      // Restore a usable map view if the launch fails part-way.
+      progress.hide();
+      $('#campaign').removeClass('hide');
+      popup(`Failed to launch the mission: ${error.message ?? error}`);
+    });
   });
   $('#campaign-briefing BUTTON[name=squad]').on('click', () => {
     popup('The squad builder is coming in a future update.  For now, a squad is auto-picked from your unlocked units.');
@@ -340,7 +345,7 @@ function backToMap() {
 async function loadResources(unitTypes) {
   progress.message = 'Loading game...';
 
-  return new Promise(resolve => {
+  return new Promise((resolve, reject) => {
     progress
       .on('complete', () => {
         let core = Tactics.getSprite('core');
@@ -373,7 +378,7 @@ async function loadResources(unitTypes) {
       progress.percent = percent;
     }).catch(error => {
       progress.message = 'Loading failed!';
-      throw error;
+      reject(error);
     });
   });
 }
