@@ -1,0 +1,64 @@
+[
+  { "id":"c1-m1", "title":"Mission 1", "type":"main", "requires":[], "map":{"x":60,"y":170},
+    "winCondition":{"type":"standard"},
+    "loadout":{"mode":"scripted","units":[
+      {"assignment":[4,2],"type":"Knight"},{"assignment":[5,2],"type":"Knight"},{"assignment":[6,2],"type":"Knight"}]},
+    "enemy":{"name":"Recruit","ai":{"difficulty":"easy"},"units":[
+      {"assignment":[4,2],"type":"Knight"},{"assignment":[6,2],"type":"Knight"}]},
+    "rewards":{"firstClear":[{"unit":"Knight","count":3}],"repeat":[]} },
+
+  { "id":"c1-m2", "title":"Mission 2", "type":"main", "requires":["c1-m1"], "map":{"x":170,"y":170},
+    "winCondition":{"type":"standard"},
+    "loadout":{"mode":"scripted","units":[
+      {"assignment":[4,2],"type":"Knight"},{"assignment":[5,2],"type":"Knight"},
+      {"assignment":[6,2],"type":"Knight"},{"assignment":[9,2],"type":"Scout"}]},
+    "enemy":{"name":"Skirmisher","ai":{"difficulty":"easy"},"units":[
+      {"assignment":[4,2],"type":"Knight"},{"assignment":[6,2],"type":"Knight"},{"assignment":[9,2],"type":"Scout"}]},
+    "rewards":{"firstClear":[{"unit":"Scout","count":1}],"repeat":[]} },
+
+  { "id":"c1-s1", "title":"Skirmish (farm)", "type":"side", "requires":["c1-m2"], "map":{"x":280,"y":60},
+    "winCondition":{"type":"standard"},
+    "loadout":{"mode":"free","freeSlots":4},
+    "enemy":{"name":"Bandits","ai":{"difficulty":"easy"},"units":[
+      {"assignment":[4,2],"type":"Knight"},{"assignment":[5,2],"type":"Knight"},{"assignment":[6,2],"type":"Knight"}]},
+    "rewards":{"firstClear":[],"repeat":[{"unit":"Knight","count":1}]} },
+
+  { "id":"c1-m3", "title":"Mission 3", "type":"main", "requires":["c1-m2"], "map":{"x":280,"y":170},
+    "winCondition":{"type":"standard"},
+    "loadout":{"mode":"semi","required":[{"assignment":[9,2],"type":"Scout"}],"freeSlots":3},
+    "enemy":{"name":"Acolyte","ai":{"difficulty":"easy"},"units":[
+      {"assignment":[4,2],"type":"Knight"},{"assignment":[6,2],"type":"Knight"},{"assignment":[5,0],"type":"Cleric"}]},
+    "rewards":{"firstClear":[{"unit":"Cleric","count":1}],"repeat":[]} },
+
+  { "id":"c1-m4", "title":"Mission 4", "type":"main", "requires":["c1-m3"], "map":{"x":390,"y":170},
+    "winCondition":{"type":"standard"},
+    "loadout":{"mode":"semi","required":[{"assignment":[5,0],"type":"Cleric"}],"freeSlots":4},
+    "enemy":{"name":"Firebrand","ai":{"difficulty":"normal"},"units":[
+      {"assignment":[3,1],"type":"Pyromancer"},{"assignment":[4,2],"type":"Knight"},{"assignment":[6,2],"type":"Knight"}]},
+    "rewards":{"firstClear":[{"unit":"Pyromancer","count":2}],"repeat":[]} },
+
+  { "id":"c1-m5", "title":"Mission 5", "type":"main", "requires":["c1-m4"], "map":{"x":500,"y":170},
+    "winCondition":{"type":"standard"},
+    "loadout":{"mode":"semi","required":[{"assignment":[3,1],"type":"Pyromancer"}],"freeSlots":4},
+    "enemy":{"name":"Shade","ai":{"difficulty":"normal"},"units":[
+      {"assignment":[1,2],"type":"Assassin"},{"assignment":[4,2],"type":"Knight"},
+      {"assignment":[6,2],"type":"Knight"},{"assignment":[5,0],"type":"Cleric"}]},
+    "rewards":{"firstClear":[{"unit":"Assassin","count":1}],"repeat":[]} },
+
+  { "id":"c1-m6", "title":"Mission 6", "type":"main", "requires":["c1-m5"], "map":{"x":500,"y":280},
+    "winCondition":{"type":"standard"},
+    "loadout":{"mode":"semi","required":[{"assignment":[1,2],"type":"Assassin"}],"freeSlots":5},
+    "enemy":{"name":"Spellblade","ai":{"difficulty":"normal"},"units":[
+      {"assignment":[8,1],"type":"Enchantress"},{"assignment":[3,1],"type":"Pyromancer"},
+      {"assignment":[4,2],"type":"Knight"},{"assignment":[6,2],"type":"Knight"}]},
+    "rewards":{"firstClear":[{"unit":"Enchantress","count":1}],"repeat":[]} },
+
+  { "id":"c1-m7", "title":"Boss", "type":"main", "requires":["c1-m6"], "map":{"x":390,"y":280},
+    "winCondition":{"type":"standard"},
+    "loadout":{"mode":"free","freeSlots":9},
+    "enemy":{"name":"The Witch","ai":{"difficulty":"hard"},"units":[
+      {"assignment":[2,1],"type":"DarkMagicWitch"},{"assignment":[8,1],"type":"Enchantress"},
+      {"assignment":[3,1],"type":"Pyromancer"},{"assignment":[7,1],"type":"Pyromancer"},
+      {"assignment":[4,2],"type":"Knight"},{"assignment":[6,2],"type":"Knight"},{"assignment":[5,0],"type":"Cleric"}]},
+    "rewards":{"firstClear":[{"unit":"DarkMagicWitch","count":1}],"repeat":[]} }
+]
