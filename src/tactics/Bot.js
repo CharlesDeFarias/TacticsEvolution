@@ -1,3 +1,5 @@
+import { chooseChoiceIndex } from '#tactics/botDifficulty.js';
+
 export default class {
   constructor(state, team) {
     let turnOrder = [];
@@ -389,7 +391,7 @@ export default class {
         chosen = this.choices[0];
       }
       else
-        chosen = first;
+        chosen = choices[chooseChoiceIndex(this.difficulty, choices.length)];
     }
 
     //

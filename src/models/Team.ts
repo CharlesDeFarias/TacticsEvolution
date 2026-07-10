@@ -598,7 +598,7 @@ serializer.addType({
         additionalProperties: false,
       },
       randomSide: { type:'boolean' },
-      bot: { type:'boolean' },
+      bot: { type: [ 'boolean', 'string' ] },
       colorId: { type:'number' },
       position: { type:[ 'string', 'null' ], enum:['N','S','E','W','C'] },
       useRandom: { type:'boolean' },
