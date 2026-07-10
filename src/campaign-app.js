@@ -207,7 +207,15 @@ function bindBriefing() {
     });
   });
   $('#campaign-briefing BUTTON[name=squad]').on('click', () => {
-    popup('The squad builder is coming in a future update.  For now, a squad is auto-picked from your unlocked units.');
+    if (!currentMission) return;
+
+    buildSquad().catch(error => {
+      // Restore a usable map view if this fails part-way, mirroring the
+      // Fight button's recovery path below.
+      progress.hide();
+      $('#campaign').removeClass('hide');
+      popup(`Failed to launch the mission: ${error.message ?? error}`);
+    });
   });
   $('#campaign-briefing BUTTON[name=back]').on('click', () => {
     currentMission = null;
@@ -264,6 +272,52 @@ function buildAutoLoadout(mission) {
   }
 
   return units;
+}
+
+/*
+ * Opens the real squad builder for semi/free missions.  Required units (semi
+ * mode only) are seeded onto the board so the player edits around them; free
+ * missions start from an empty board.
+ */
+async function buildSquad() {
+  const loadout = currentMission.loadout;
+  const seedUnits = loadout.mode === 'semi' ? [ ...loadout.required ] : [];
+
+  // droplessGray covers exactly the gray units this chapter deals in.
+  const setBuilder = await Tactics.editSet({
+    gameType: 'droplessGray',
+    set: { units:seedUnits },
+  });
+
+  /*
+   * editSet()'s promise always RESOLVES, whether the builder was saved or
+   * cancelled - SetBuilder/Modal.hide() (called by both _emitSave/_emitDelete
+   * and the cancel path) resolves the same whenHidden promise; there is no
+   * reject path to distinguish them.  The reliable signal is isCancelled:
+   * Modal.show() resets it to false on every open, and only the X-button /
+   * overlay-click cancel path (Modal._emitCancel) sets it back to true again.
+   * Save paths call hide() directly without touching it.
+   *
+   * A plain `units.length === 0` check (which is enough for free-mode, whose
+   * seed is already empty) is NOT enough for semi-mode: cancelling there
+   * resets the board back to the seeded required units, a non-empty loadout
+   * that's indistinguishable by content alone from deliberately saving with
+   * no additions.  So check isCancelled first.
+   */
+  if (setBuilder.isCancelled)
+    return;   // user cancelled the builder - stay on the briefing
+
+  const units = setBuilder.set?.units ?? [];
+  if (units.length === 0)
+    return;   // nothing built (e.g. an empty free-mode set saved as-is)
+
+  try {
+    validateLoadout(currentMission, units, campaign.units);
+  } catch (error) {
+    return void popup(error.message);   // missing required unit / not enough owned copies / too many
+  }
+
+  return launchMission(units);
 }
 
 async function launchMission(playerUnits) {
