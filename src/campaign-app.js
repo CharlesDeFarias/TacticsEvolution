@@ -83,8 +83,19 @@ var buttons = {
   }
 };
 
-$(async () => {
-  progress = new Tactics.Progress();
+/*
+ * jQuery 1.12 does not recognize async functions as functions ($.isFunction
+ * fails on them), so $(asyncFn) is silently treated as a selector and never
+ * runs. Register a sync ready callback that invokes the async init instead.
+ */
+$(() => {
+  init().catch(error => popup(`Failed to load the campaign: ${error.message ?? error}`));
+});
+
+async function init() {
+  // Unlike faceoff, the map screen comes first — keep the progress modal
+  // hidden until a mission launch starts loading resources.
+  progress = new Tactics.Progress({ autoShow: false });
 
   if ('ontouchstart' in window) {
     $('body').addClass(pointer = 'touch');
@@ -153,7 +164,7 @@ $(async () => {
   }
   renderMap();
   bindBriefing();
-});
+}
 
 $(window).on('resize', () => {
   if (game) game.resize();
@@ -398,6 +409,7 @@ function backToMap() {
 }
 
 async function loadResources(unitTypes) {
+  progress.show();
   progress.message = 'Loading game...';
 
   return new Promise((resolve, reject) => {
