@@ -16,6 +16,7 @@ module.exports = {
     'check': path.resolve(__dirname, 'src', 'check.js'),
 
     'faceoff-app': path.resolve(__dirname, 'src', 'faceoff-app.js'),
+    'campaign-app': path.resolve(__dirname, 'src', 'campaign-app.js'),
     'chaos-app': path.resolve(__dirname, 'src', 'chaos-app.js'),
     'classic-app': path.resolve(__dirname, 'src', 'classic-app.js'),
     'game-app': path.resolve(__dirname, 'src', 'game-app.js'),
