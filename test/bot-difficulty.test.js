@@ -26,3 +26,9 @@ test('easy: uniform over top half, clamped to [2,5]', () => {
 test('unknown difficulty defaults to hard', () => {
   assert.equal(chooseChoiceIndex(undefined, 10, () => 0.99), 0);
 });
+
+test('boundary cases: small pools and the 0.7 threshold', () => {
+  assert.equal(chooseChoiceIndex('normal', 2, () => 0.9), 1);   // pool clamped to min(3,2)=2
+  assert.equal(chooseChoiceIndex('normal', 10, () => 0.7), 2);  // 0.7 is NOT < 0.7 -> sampled: floor(0.7*3)
+  assert.equal(chooseChoiceIndex('easy', 3, () => 0.99), 1);    // pool max(2,min(5,ceil(3/2)))=2
+});
