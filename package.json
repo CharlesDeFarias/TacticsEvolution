@@ -14,7 +14,7 @@
     "compile": "tsc",
     "lint": "tslint",
     "build": "webpack --config webpack.config.cjs",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test test/*.test.js",
     "dist": "NODE_ENV=production webpack --config webpack.config.cjs",
     "clean": "rm -f src/data/ddb/shared-local-instance.db && rm -rf src/models/*.js && rm -f tsconfig.tsbuildinfo",
     "dinstall": "docker compose run -it --rm app npm install",
