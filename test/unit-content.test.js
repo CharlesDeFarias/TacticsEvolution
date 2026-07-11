@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import unitContent from '../src/tactics/unitContent.js';
+
+const GRAY_ARCHETYPES = [
+  'Knight', 'Scout', 'Cleric', 'Pyromancer', 'Enchantress', 'Assassin', 'DarkMagicWitch',
+];
+
+test('every gray archetype has complete content', () => {
+  for (const type of GRAY_ARCHETYPES) {
+    const content = unitContent.get(type);
+    assert.ok(content, `missing content for ${type}`);
+    for (const field of [ 'archetype', 'lore', 'mechanics', 'tips', 'counters' ]) {
+      assert.ok(content[field], `${type}.${field} missing`);
+      if (Array.isArray(content[field]))
+        assert.ok(content[field].length >= 2, `${type}.${field} needs >=2 entries`);
+      else
+        assert.ok(content[field].length >= 20, `${type}.${field} too short`);
+    }
+  }
+});
+
+test('every campaign unit type has content', async () => {
+  const missions = JSON.parse(await readFile(new URL('../src/data/files/game/campaign.json', import.meta.url)));
+  const types = new Set();
+  for (const m of missions) {
+    if (m.intro) types.add(m.intro);
+    for (const u of m.enemy.units) types.add(u.type);
+    for (const u of (m.loadout.units ?? [])) types.add(u.type);
+    for (const u of (m.loadout.required ?? [])) types.add(u.type);
+  }
+  for (const type of types)
+    assert.ok(unitContent.get(type), `campaign uses ${type} but unitContent lacks it`);
+});
