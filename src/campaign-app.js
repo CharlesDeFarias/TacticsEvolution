@@ -15,6 +15,9 @@ var progress;
 var pointer;
 var readySpecial;
 var gameEnded;
+var isScrimmage;     // true while a scrimmage battle is in progress; page reload (backToMap) resets it
+
+const PLAYER_TEAM_ID = 1;  // bot is slot 0, player slot 1 (shared by campaign missions and scrimmages)
 
 var buttons = {
   home: () => {
@@ -168,6 +171,7 @@ async function init() {
   }
   renderMap();
   bindBriefing();
+  bindScrimmage();
 }
 
 $(window).on('resize', () => {
@@ -235,6 +239,27 @@ function bindBriefing() {
   $('#campaign-briefing BUTTON[name=back]').on('click', () => {
     currentMission = null;
     $('#campaign-briefing').hide();
+  });
+}
+
+function bindScrimmage() {
+  $('#campaign-scrimmage-entry BUTTON[name=scrimmage]').on('click', () => {
+    if (![ ...campaign.units.values() ].some(count => count > 0))
+      return void popup('Clear Basic training first to unlock scrimmages.');
+    $('#campaign-briefing').hide();
+    $('#campaign-scrimmage').show();
+  });
+  $('#campaign-scrimmage BUTTON[name=scrim-back]').on('click', () => {
+    $('#campaign-scrimmage').hide();
+  });
+  $('#campaign-scrimmage BUTTON[name=scrim-fight]').on('click', () => {
+    buildScrimmage().catch(error => {
+      // Restore a usable map view if the launch fails part-way, mirroring
+      // the campaign Fight/Build squad recovery paths above.
+      progress.hide();
+      $('#campaign').removeClass('hide');
+      popup(`Failed to launch the scrimmage: ${error.message ?? error}`);
+    });
   });
 }
 
@@ -365,6 +390,102 @@ async function buildSquad() {
   return launchMission(units);
 }
 
+const SCRIM_SLOTS = 10;
+
+/*
+ * Anytime bot scrimmage from the player's unlocked pool. Reuses the same
+ * SetBuilder flow as buildSquad(), validated against a synthetic free-mode
+ * mission so the shared validateLoadout() logic (required/free/owned-count
+ * checks) applies unchanged. Purely local — never touches campaign progress.
+ */
+async function buildScrimmage() {
+  // Player squad: free pick from owned units (same rules as free missions).
+  const setBuilder = await Tactics.editSet({ gameType:'droplessGray', set:{ units:[] } });
+  if (setBuilder.isCancelled)
+    return;   // user cancelled the builder - stay on the scrimmage panel
+
+  const units = setBuilder.set?.units ?? [];
+  if (units.length === 0)
+    return;   // nothing built
+
+  const scrimMission = { loadout:{ mode:'free', freeSlots:SCRIM_SLOTS } };
+  try {
+    validateLoadout(scrimMission, units, campaign.units);
+  } catch (error) {
+    return void popup(error.message);
+  }
+
+  const difficulty = $('INPUT[name=scrim-difficulty]:checked').val();
+  const enemyMode = $('INPUT[name=scrim-enemy]:checked').val();
+  const enemyUnits = enemyMode === 'mirror'
+    ? units.map(u => ({ ...u }))
+    : buildRandomSquad(units.length);
+
+  return launchScrimmage(units, enemyUnits, difficulty);
+}
+
+/*
+ * Random legal picks from the player's owned pool (respecting owned counts),
+ * placed on the same open row-2 tiles buildAutoLoadout() uses.
+ */
+function buildRandomSquad(count) {
+  const pool = [];
+  for (const [ type, owned ] of campaign.units)
+    for (let i = 0; i < owned; i++) pool.push(type);
+
+  const picks = [];
+  while (picks.length < count && pool.length) {
+    const i = Math.floor(Math.random() * pool.length);
+    picks.push(pool.splice(i, 1)[0]);
+  }
+
+  const openSlots = [
+    [5,2],[4,2],[6,2],[3,2],[7,2],[2,2],[8,2],[1,2],[9,2],[0,2],[10,2],
+  ];
+  return picks.map((type, i) => ({ type, assignment:openSlots[i] }));
+}
+
+async function launchScrimmage(playerUnits, enemyUnits, difficulty) {
+  isScrimmage = true;
+
+  const unitTypes = [ ...new Set([
+    ...playerUnits.map(u => u.type),
+    ...enemyUnits.map(u => u.type),
+  ]) ];
+
+  $('#campaign').addClass('hide');
+
+  await loadResources(unitTypes);
+
+  game = await Tactics.createLocalGame({
+    teams: [
+      {
+        name: 'Sparring partner',
+        bot: difficulty,
+        set: { units:enemyUnits },
+      },
+      {
+        name: null,
+        bot: false,
+        set: { units:playerUnits },
+      },
+    ],
+  });
+  settings = new GameSettingsModal(
+    { game, gameType:{ name:'Scrimmage' } },
+    {
+      autoShow: false,
+      hideOnCancel: true,
+    },
+  );
+
+  // Same default-speed rule as campaign missions.
+  if (gameConfig.gameSpeed === 'auto')
+    game.speed = 2;
+
+  await startGame(playerUnits);
+}
+
 async function launchMission(playerUnits) {
   try {
     validateLoadout(currentMission, playerUnits, campaign.units);
@@ -412,7 +533,15 @@ async function launchMission(playerUnits) {
 }
 
 async function onGameEnd(playerUnits) {
-  const PLAYER_TEAM_ID = 1;  // bot is slot 0, player slot 1
+  // Scrimmages never touch campaign progress: no completeCampaignMission
+  // call on this path, ever. Branch out before any completion logic below.
+  if (isScrimmage) {
+    const won = game.state.winnerId === PLAYER_TEAM_ID;
+    return void popup({
+      message: won ? 'Victory! (Scrimmages grant no rewards.)' : 'Defeat. Good practice.',
+      buttons: [ { label:'Back to map', onClick:backToMap } ],
+    });
+  }
 
   if (game.state.winnerId !== PLAYER_TEAM_ID)
     return void popup({
