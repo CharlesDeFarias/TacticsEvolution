@@ -43,30 +43,40 @@
   </STYLE>
 </HEAD>
 <BODY>
-  <DIV id="campaign">
-    <H1>Campaign</H1>
+  <DIV id="campaign" class="page">
+    <HEADER>
+      <DIV>Campaign</DIV>
+      <DIV><A href="/">Home</A></DIV>
+    </HEADER>
     <DIV id="campaign-map"></DIV>
     <DIV id="campaign-briefing" style="display:none">
       <H2 id="briefing-title"></H2>
       <P id="briefing-enemy"></P>
       <P id="briefing-loadout"></P>
       <P id="briefing-reward"></P>
+      <DIV id="briefing-characters"></DIV>
       <BUTTON name="squad" style="display:none">Build squad</BUTTON>
       <BUTTON name="fight">Fight</BUTTON>
       <BUTTON name="back">Back</BUTTON>
     </DIV>
+    <DIV id="campaign-scrimmage-entry">
+      <BUTTON name="scrimmage">Scrimmage vs AI</BUTTON>
+    </DIV>
+    <DIV id="campaign-scrimmage" style="display:none">
+      <H2>Scrimmage</H2>
+      <DIV class="row"><SPAN class="label">Difficulty</SPAN>
+        <LABEL><INPUT type="radio" name="scrim-difficulty" value="easy"> Easy</LABEL>
+        <LABEL><INPUT type="radio" name="scrim-difficulty" value="normal" checked> Normal</LABEL>
+        <LABEL><INPUT type="radio" name="scrim-difficulty" value="hard"> Hard</LABEL>
+      </DIV>
+      <DIV class="row"><SPAN class="label">Enemy squad</SPAN>
+        <LABEL><INPUT type="radio" name="scrim-enemy" value="mirror" checked> Mirror mine</LABEL>
+        <LABEL><INPUT type="radio" name="scrim-enemy" value="random"> Random from my units</LABEL>
+      </DIV>
+      <BUTTON name="scrim-fight">Build squad &amp; fight</BUTTON>
+      <BUTTON name="scrim-back">Back</BUTTON>
+    </DIV>
   </DIV>
-  <STYLE>
-    #campaign { max-width:640px; margin:0 auto; padding:12px; }
-    #campaign.hide { display:none; }
-    #campaign-map { position:relative; height:360px; }
-    #campaign-map .node { position:absolute; width:56px; height:56px; border-radius:50%;
-      border:2px solid #888; background:#333; color:#eee; font-size:12px; cursor:pointer; }
-    #campaign-map .node.cleared { border-color:#2a9; }
-    #campaign-map .node.available { border-color:#fa3; }
-    #campaign-map .node.locked { opacity:0.4; cursor:default; }
-    #campaign-map .node.side { border-style:dashed; }
-  </STYLE>
   <DIV id="app" class="left locked">
     <DIV id="game">
       <DIV id="field"></DIV>

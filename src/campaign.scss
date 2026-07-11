@@ -1,0 +1,91 @@
+/* Page shell — copied from static/online.html's inline styles (the lobby look). */
+#campaign.page {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 12px;
+
+  & > HEADER {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 8px 0 8px;
+    font-size: 1.2em;
+
+    A, BUTTON {
+      display: inline-block;
+      border-radius: 2px;
+      border: 1px solid #804a00;
+      padding: 0 8px;
+      color: #b08d57;
+      font-weight: bold;
+      text-decoration: none;
+      text-align: center;
+
+      &:hover {
+        border-color: #FFCC00;
+        color: #FFCC00;
+        text-decoration: none;
+      }
+    }
+  }
+
+  &.hide { display: none; }
+}
+
+#campaign-map {
+  position: relative;
+  height: 360px;
+
+  .node {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 2px solid #804a00;
+    background: radial-gradient(#2a2118 10%, #120d08);
+    color: #DED8D5;
+    font-size: 12px;
+    cursor: pointer;
+
+    &.available { border-color: #FFCC00; color: #FFEECC; }
+    &.cleared   { border-color: #00CC00; }
+    &.locked    { opacity: 0.4; cursor: default; }
+    &.side      { border-style: dashed; }
+  }
+}
+
+#campaign-briefing {
+  border: 1px solid #804a00;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 8px;
+
+  H2 { margin: 0 0 4px 0; color: #FFEECC; }
+
+  .character {
+    border-top: 1px solid #804a00;
+    margin-top: 8px;
+    padding-top: 8px;
+
+    H3 { margin: 0; color: #FFCC00; }
+    .archetype { color: #b08d57; font-style: italic; }
+    .lore { font-style: italic; }
+    UL { margin: 4px 0 4px 16px; padding: 0; }
+    .label { color: #b08d57; font-weight: bold; margin-top: 6px; }
+  }
+}
+
+#campaign-scrimmage {
+  border: 1px solid #804a00;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 8px;
+
+  .row { margin: 6px 0; }
+  .label { color: #b08d57; font-weight: bold; margin-right: 8px; }
+  LABEL { margin-right: 12px; }
+}

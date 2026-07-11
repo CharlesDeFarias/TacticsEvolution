@@ -1,3 +1,5 @@
+import './campaign.scss';
+
 import { gameConfig } from 'config/client.js';
 import popup from 'components/popup.js';
 import GameSettingsModal from 'components/Modal/GameSettings.js';
