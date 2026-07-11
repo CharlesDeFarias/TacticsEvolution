@@ -370,6 +370,11 @@ async function launchMission(playerUnits) {
     },
   );
 
+  // Campaign battles default to double speed; an explicit user choice
+  // (gameConfig.gameSpeed !== 'auto') wins.
+  if (gameConfig.gameSpeed === 'auto')
+    game.speed = 2;
+
   await startGame(playerUnits);
 }
 

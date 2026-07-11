@@ -56,6 +56,8 @@ export default class GameSettings extends Modal {
           <DIV class="label">Game Speed</DIV>
           <LABEL><INPUT type="radio" name="gameSpeed" value="auto"> Auto</LABEL>
           <LABEL><INPUT type="radio" name="gameSpeed" value="2"> 2x</LABEL>
+          <LABEL><INPUT type="radio" name="gameSpeed" value="3"> 3x</LABEL>
+          <LABEL><INPUT type="radio" name="gameSpeed" value="4"> 4x</LABEL>
         </DIV>
         <DIV class="row fullscreen">
           <DIV class="label">Full Screen</DIV>
@@ -125,10 +127,10 @@ export default class GameSettings extends Modal {
     else
       this.root.querySelector('INPUT[name=audio][value=off]').checked = true;
 
-    if (settings.gameSpeed === 'auto')
-      this.root.querySelector('INPUT[name=gameSpeed][value=auto]').checked = true;
-    else
-      this.root.querySelector('INPUT[name=gameSpeed][value="2"]').checked = true;
+    const gameSpeed = String(settings.gameSpeed);
+    const speedInput = this.root.querySelector(`INPUT[name=gameSpeed][value="${gameSpeed}"]`)
+      ?? this.root.querySelector('INPUT[name=gameSpeed][value=auto]');
+    speedInput.checked = true;
 
     if (settings.fullscreen)
       this.root.querySelector('INPUT[name=fullscreen][value=on]').checked = true;
@@ -148,7 +150,7 @@ export default class GameSettings extends Modal {
   }
 
   setGameSpeed(gameSpeed) {
-    if (gameSpeed === '2')
+    if (gameSpeed !== 'auto')
       gameSpeed = parseInt(gameSpeed);
 
     this.data.settings.gameSpeed = gameSpeed;
