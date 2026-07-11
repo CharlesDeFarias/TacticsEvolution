@@ -1,6 +1,7 @@
 import { gameConfig } from 'config/client.js';
 import popup from 'components/popup.js';
 import GameSettingsModal from 'components/Modal/GameSettings.js';
+import attachUnitInfoButton from 'tactics/unitInfoButton.js';
 
 var game;
 var settings;
@@ -267,6 +268,8 @@ async function startGame() {
   $(game.canvas)
     .attr('id', 'board')
     .appendTo('#field');
+
+  attachUnitInfoButton(game, document.getElementById('field'));
 
   $(window).trigger('resize');
 

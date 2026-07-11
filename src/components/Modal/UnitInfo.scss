@@ -1,0 +1,42 @@
+.modal.unitInfo {
+  .unitInfoContent {
+    max-width: 360px;
+    max-height: 70vh;
+    overflow-y: auto;
+
+    .stats { color: #FFEECC; margin-bottom: 8px; }
+    .archetype { color: #b08d57; font-style: italic; }
+    .lore { font-style: italic; }
+    .label { color: #b08d57; font-weight: bold; margin-top: 6px; }
+    UL { margin: 4px 0 4px 16px; padding: 0; }
+  }
+}
+
+/*
+ * The unit guide button ships with this component (see tactics/unitInfoButton.js).
+ * #field is position:relative (core.scss); #card is absolute at top:20px/left:0
+ * and 176px wide, so sit the button just right of the card's top edge.
+ */
+#field #unit-info {
+  position: absolute;
+  top: 24px;
+  left: 182px;
+  z-index: 10;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  padding: 0;
+  cursor: pointer;
+}
+
+/*
+ * Portrait layout (breakpoint mirrors core.scss): the card is centered at the
+ * top of #field, so pin the button to the top-right corner instead.
+ */
+@media (max-width: 835px) and (max-aspect-ratio: 2/3), (max-width: 440px) {
+  #field #unit-info {
+    top: 4px;
+    left: auto;
+    right: 4px;
+  }
+}

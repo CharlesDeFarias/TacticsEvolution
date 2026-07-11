@@ -9,6 +9,7 @@ import GameSettingsModal from 'components/Modal/GameSettings.js';
 import PlayerInfoModal from 'components/Modal/PlayerInfo.js';
 import PlayerInfoSelfModal from 'components/Modal/PlayerInfoSelf.js';
 import SetPicker from 'components/Modal/SetPicker.js';
+import attachUnitInfoButton from 'tactics/unitInfoButton.js';
 import sleep from 'utils/sleep.js';
 
 const ServerError = Tactics.ServerError;
@@ -2094,6 +2095,10 @@ async function startGame() {
   $(game.canvas)
     .attr('id', 'board')
     .appendTo('#field');
+
+  // initGame() can rerun (e.g. connection reset); do not attach twice.
+  if (!document.getElementById('unit-info'))
+    attachUnitInfoButton(game, document.getElementById('field'));
 
   $(window).trigger('resize');
 

@@ -5,6 +5,7 @@ import popup from 'components/popup.js';
 import GameSettingsModal from 'components/Modal/GameSettings.js';
 import { indexCampaign, availableMissionIds, validateLoadout, rewardsFor } from 'server/campaign/logic.js';
 import unitContent from 'tactics/unitContent.js';
+import attachUnitInfoButton from 'tactics/unitInfoButton.js';
 
 var campaign;        // { missionsById:Map, cleared:Map, units:Map }
 var currentMission;
@@ -515,6 +516,8 @@ async function startGame(playerUnits) {
   $(game.canvas)
     .attr('id', 'board')
     .appendTo('#field');
+
+  attachUnitInfoButton(game, document.getElementById('field'));
 
   $(window).trigger('resize');
 
