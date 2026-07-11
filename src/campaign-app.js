@@ -4,6 +4,7 @@ import { gameConfig } from 'config/client.js';
 import popup from 'components/popup.js';
 import GameSettingsModal from 'components/Modal/GameSettings.js';
 import { indexCampaign, availableMissionIds, validateLoadout, rewardsFor } from 'server/campaign/logic.js';
+import unitContent from 'tactics/unitContent.js';
 
 var campaign;        // { missionsById:Map, cleared:Map, units:Map }
 var currentMission;
@@ -260,7 +261,36 @@ function showBriefing(mission) {
     : 'Reward: none remaining');
 
   $('#campaign-briefing BUTTON[name=squad]').toggle(loadout.mode !== 'scripted');
+
+  const $chars = $('#briefing-characters').empty();
+  if (mission.intro) {
+    $chars.append(renderCharacterSection(mission.intro));
+    // Basic training introduces both starting units.
+    if (mission.id === 'c1-m1')
+      $chars.append(renderCharacterSection('Scout'));
+  }
+
   $('#campaign-briefing').show();
+}
+
+function renderCharacterSection(type) {
+  const content = unitContent.get(type);
+  if (!content) return $();   // unknown type: omit silently, never block a mission
+
+  const esc = s => $('<i>').text(s).html();
+  return $(`
+    <DIV class="character">
+      <H3>${esc(type)}</H3>
+      <DIV class="archetype">${esc(content.archetype)}</DIV>
+      <P class="lore">${esc(content.lore)}</P>
+      <DIV class="label">How it works</DIV>
+      <P>${esc(content.mechanics)}</P>
+      <DIV class="label">Tips</DIV>
+      <UL>${content.tips.map(t => `<LI>${esc(t)}</LI>`).join('')}</UL>
+      <DIV class="label">Watch out for</DIV>
+      <UL>${content.counters.map(c => `<LI>${esc(c)}</LI>`).join('')}</UL>
+    </DIV>
+  `);
 }
 
 /*
