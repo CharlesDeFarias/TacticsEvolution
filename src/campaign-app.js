@@ -184,6 +184,7 @@ async function refreshCampaign() {
     missionsById: indexCampaign(data.missions),
     cleared: new Map(data.cleared),
     units: new Map(data.units),
+    devMode: data.devMode === true,
   };
 }
 
@@ -202,7 +203,8 @@ function renderMap() {
       .css({ left:mission.map.x, top:mission.map.y })
       .text(clearedIds.has(mission.id) ? '✓ ' + mission.title : mission.title)
       .on('click', () => {
-        if (state === 'locked')
+        // Dev bypass: locked missions are playable out of order in development.
+        if (state === 'locked' && !campaign.devMode)
           return void popup(`Clear ${(mission.requires ?? []).join(' or ')} first.`);
         showBriefing(mission);
       })
@@ -353,10 +355,16 @@ async function buildSquad() {
   const loadout = currentMission.loadout;
   const seedUnits = loadout.mode === 'semi' ? [ ...loadout.required ] : [];
 
-  // droplessGray covers exactly the gray units this chapter deals in.
+  // The 'campaign' game type only offers units the player owns. The mission's
+  // featured unit is unowned, so pass it as extraGrants to keep it saveable.
+  const extraGrants = new Map();
+  for (const u of (loadout.required ?? []))
+    extraGrants.set(u.type, (extraGrants.get(u.type) ?? 0) + 1);
+
   const setBuilder = await Tactics.editSet({
-    gameType: 'droplessGray',
+    gameType: 'campaign',
     set: { units:seedUnits },
+    extraGrants,
   });
 
   /*
@@ -400,7 +408,8 @@ const SCRIM_SLOTS = 10;
  */
 async function buildScrimmage() {
   // Player squad: free pick from owned units (same rules as free missions).
-  const setBuilder = await Tactics.editSet({ gameType:'droplessGray', set:{ units:[] } });
+  // Scrimmage has no featured unit: the builder offers only owned units.
+  const setBuilder = await Tactics.editSet({ gameType:'campaign', set:{ units:[] } });
   if (setBuilder.isCancelled)
     return;   // user cancelled the builder - stay on the scrimmage panel
 
@@ -631,6 +640,10 @@ function updateRotateButton() {
 }
 
 async function startGame(playerUnits) {
+  // Reset per-battle so a second game in the same page load still registers
+  // its game-over (backToMap reloads, but be robust regardless).
+  gameEnded = false;
+
   let $card = $(game.card.canvas)
     .attr('id', 'card')
     .on('transitionend', event => {

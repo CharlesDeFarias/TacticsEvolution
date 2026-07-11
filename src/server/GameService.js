@@ -916,6 +916,9 @@ export default class GameService extends Service {
       missions: [ ...campaign.values() ],
       cleared: [ ...playerCampaign.listCleared ],
       units: playerAvatars.listUnits,
+      // Dev-only: lets the client play locked missions out of order.
+      // Auto-disables in any non-development deployment.
+      devMode: process.env.NODE_ENV === 'development',
     };
   }
   async onCompleteCampaignMissionRequest(client, missionId, playerUnits) {
@@ -928,7 +931,12 @@ export default class GameService extends Service {
       throw new ServerError(404, 'No such mission');
 
     const playerCampaign = await this.data.getPlayerCampaign(player);
-    if (!availableMissionIds(campaign, playerCampaign.clearedIds).has(missionId))
+    // Dev-only bypass: allow completing locked missions out of order.
+    // Reverts automatically outside development (production keeps the gate).
+    if (
+      process.env.NODE_ENV !== 'development' &&
+      !availableMissionIds(campaign, playerCampaign.clearedIds).has(missionId)
+    )
       throw new ServerError(403, 'This mission is locked');
 
     const playerAvatars = await this.data.getPlayerAvatars(player);

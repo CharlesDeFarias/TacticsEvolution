@@ -315,6 +315,23 @@ export default class SetBuilder extends Modal {
     this.reset();
   }
 
+  /*
+   * The player's owned units, plus any mission-provided units (extraGrants)
+   * that should count as available for saving. Without extraGrants this just
+   * returns the owned-unit grants, so non-campaign callers are unaffected.
+   */
+  _effectiveGrants() {
+    const grants = this.data.grants;
+    const extra = this.data.extraGrants;
+    if (!extra)
+      return grants;
+
+    const merged = new Map(grants);
+    for (const [ type, count ] of extra)
+      merged.set(type, (merged.get(type) ?? 0) + count);
+    return merged;
+  }
+
   get colorId() {
     return this.data.colorId;
   }
@@ -839,7 +856,7 @@ export default class SetBuilder extends Modal {
     }
 
     try {
-      this.data.gameType.validateSet(set, this.data.grants);
+      this.data.gameType.validateSet(set, this._effectiveGrants());
     } catch (error) {
       if (error instanceof ServerError)
         popup(error.message);
@@ -1138,7 +1155,7 @@ export default class SetBuilder extends Modal {
       return false;
 
     try {
-      this.data.gameType.validateSet({ units:this._board.getState()[0] }, this.data.grants);
+      this.data.gameType.validateSet({ units:this._board.getState()[0] }, this._effectiveGrants());
     } catch (e) {
       return false;
     }

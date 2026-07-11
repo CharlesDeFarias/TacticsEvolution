@@ -11,12 +11,14 @@ test('every gray archetype has complete content', () => {
   for (const type of GRAY_ARCHETYPES) {
     const content = unitContent.get(type);
     assert.ok(content, `missing content for ${type}`);
+    // archetype is a short punchy label; lore/mechanics carry the real text.
+    const minLength = { archetype: 4, lore: 20, mechanics: 20 };
     for (const field of [ 'archetype', 'lore', 'mechanics', 'tips', 'counters' ]) {
       assert.ok(content[field], `${type}.${field} missing`);
       if (Array.isArray(content[field]))
         assert.ok(content[field].length >= 2, `${type}.${field} needs >=2 entries`);
       else
-        assert.ok(content[field].length >= 20, `${type}.${field} too short`);
+        assert.ok(content[field].length >= minLength[field], `${type}.${field} too short`);
     }
   }
 });

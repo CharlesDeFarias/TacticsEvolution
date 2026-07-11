@@ -239,6 +239,10 @@ window.Tactics = {
     progress.close();
 
     const setBuilder = await this.setBuilder;
+    // Optional: mission-provided units the player does not own yet, which the
+    // set builder should treat as available for saving (campaign featured
+    // heroes). Absent for lobby set editing, so behaviour there is unchanged.
+    setBuilder.data.extraGrants = data.extraGrants ?? null;
     setBuilder.gameType = data.gameType;
     setBuilder.set = data.set;
     return setBuilder.show();

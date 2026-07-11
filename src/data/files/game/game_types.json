@@ -872,5 +872,31 @@
         ]
       }]
     }
+  ],
+  [
+    "campaign",
+    {
+      "name": "Campaign",
+      "description": "Campaign battles use only the heroes you have unlocked, plus the featured hero the mission hands you.",
+      "customizable": true,
+      "limits": {
+        "tiles": { "start":[0,0], "end":[10,4] },
+        "points": 10,
+        "units": {
+          "types": [
+            ["Cleric",         { "max":10, "included":0 }],
+            ["Knight",         { "max":10, "included":0 }],
+            ["Pyromancer",     { "max":10, "included":0 }],
+            ["Enchantress",    { "max":10, "included":0 }],
+            ["Scout",          { "max":10, "included":0 }],
+            ["Assassin",       { "max":10, "included":0 }],
+            ["BarrierWard",    { "max":10, "included":0 }],
+            ["DarkMagicWitch", { "max":10, "included":0 }],
+            ["LightningWard",  { "max":10, "included":0 }]
+          ]
+        }
+      },
+      "sets": [{ "name":"Empty", "units":[] }]
+    }
   ]
 ]

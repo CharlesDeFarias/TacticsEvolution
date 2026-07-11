@@ -1169,6 +1169,11 @@ export default class Game {
     const board = this._board;
     const actionType = action.type;
     const speed = this.speed;
+    // Attacks and their damage/health-drain stay perceptible even at high game
+    // speeds — movement and turns keep the full multiplier, but the swing and
+    // result of an attack are floored so you can actually see the hit land.
+    const ATTACK_SPEED_CAP = 4;
+    const attackSpeed = Math.min(speed, ATTACK_SPEED_CAP);
 
     action = board.decodeAction(action);
 
@@ -1224,9 +1229,11 @@ export default class Game {
       !this._inReplay
     );
     if (quick) {
+      const isAttack = actionType.startsWith('attack');
+      const animSpeed = isAttack ? attackSpeed : speed;
       await actor.deactivate();
-      await actor[action.type](action, speed);
-      await this._playResults(action, speed, actionType === 'move');
+      await actor[action.type](action, animSpeed);
+      await this._playResults(action, animSpeed, actionType === 'move');
       board.viewed?.deactivate();
       board.viewed = null;
       board.selected?.activate();
@@ -1279,8 +1286,8 @@ export default class Game {
       }));
 
       await actor.deactivate();
-      await actor[action.type](action, speed);
-      await this._playResults(action, speed);
+      await actor[action.type](action, attackSpeed);
+      await this._playResults(action, attackSpeed);
     } else if (actionType === 'turn') {
       await actor.deactivate();
       await actor.turn(action, speed);

@@ -8,109 +8,106 @@ const unitContent = new Map();
 export default unitContent;
 
 unitContent.set('Knight', {
-  archetype: 'Frontline defender knight',
-  lore: 'A stalwart soldier bred for the front rank. Where the line holds, a knight is holding it.',
-  mechanics: 'Melee fighter with the best staying power in the roster: 50 HP, 25 armor, and an 80% chance to block attacks from the front. Moves up to 3 tiles and strikes adjacent enemies for 22 power. Blocking is directional — a knight only blocks what it is facing.',
+  archetype: 'The wall',
+  lore: 'Big, dumb, and load-bearing. Every plan starts with "the knight stands here."',
+  mechanics: 'Tankiest thing you own. 50 HP, 25 armor, blocks 80% of hits from the front. Walks 3 tiles, punches for 22. Show it your back and that 80% drops to a proud 0%.',
   tips: [
-    'End every turn facing the biggest threat — the 80% front block is your real health bar.',
-    'Use knights as a wall to protect low-armor units standing behind them.',
-    'A knight that gets flanked or attacked from behind blocks nothing — watch your facing after moving.',
+    'Always face the scariest thing on the board. That is the whole job.',
+    'Park it in front of your squishy units like a bouncer.',
+    'A flanked knight blocks nothing and dies embarrassed.',
   ],
   counters: [
-    'Magic attacks (Pyromancer, Dark Magic Witch) ignore blocking entirely.',
-    'Attacks from the side or rear bypass the block chance.',
+    'Mages do not care about armor. Magic ignores block completely.',
+    'Hit it from the side or back and the shield is just decoration.',
   ],
 });
 
 unitContent.set('Scout', {
-  archetype: 'Ranged skirmisher scout',
-  lore: 'Eyes first, arrows second. Scouts strike from distances other soldiers cannot answer.',
-  mechanics: 'The longest basic reach in the roster: attacks any enemy up to 6 tiles away in line of sight for 18 power. Fast (4 move) but fragile (40 HP, 8 armor, 60% front block). Cannot act on the first turn.',
+  archetype: 'The sniper',
+  lore: 'Sees you long before you see it, and has no interest in a fair fight.',
+  mechanics: 'Shoots anything up to 6 tiles away for 18, as long as it can see it. Quick on foot (4 move) but made of paper (40 HP). Sits out the first turn, then never stops.',
   tips: [
-    'Keep maximum distance — a scout that never gets attacked never needs armor.',
-    'Line of sight matters: your own units block your shot lanes, so position on the flanks.',
-    'Use the 4-tile move to kite melee units: shoot, then step out of their reach.',
+    'Stay far. A scout that never gets hit never needs armor.',
+    'Mind your sightlines. Your own units block your shots, so hug the flanks.',
+    'Shoot, then walk out of reach. Melee should never catch you.',
   ],
   counters: [
-    'Fast melee (Assassin, Knight) that closes the gap ends a scout quickly.',
-    'Anything that reaches it — 40 HP evaporates under focused fire.',
+    'Anything fast that closes the gap ends it quickly.',
+    '40 HP folds the moment someone actually reaches it.',
   ],
 });
 
 unitContent.set('Cleric', {
-  archetype: 'Team-wide support healer',
-  lore: 'The quiet center of any warband that intends to come home. Every wound is a debt the cleric repays.',
-  mechanics: 'Heals every wounded friendly unit anywhere on the board in a single cast, 12 HP each — the only sustain in the gray roster (units already at full health are not targeted). Extremely fragile: 24 HP, no armor, no block, and a long 5-turn recovery after acting. Moves 3.',
+  archetype: 'The medic',
+  lore: 'Never throws a punch and somehow wins the longest fights anyway.',
+  mechanics: 'Heals every wounded ally on the board at once, 12 each. The only healing you get. Also 24 HP, no armor, and a nap-length 5 turn cooldown after casting. Moves 3.',
   tips: [
-    'The heal hits every wounded ally at once — the more damaged your team, the more value per cast.',
-    'Hide the cleric behind your wall; it wins long fights only while it lives.',
-    'Mind the recovery: after healing, the cleric is helpless for several turns — time casts for when the enemy cannot punish.',
+    'The more banged-up allies, the bigger the heal. Time it for the pileup.',
+    'Keep it behind the wall. It wins slow fights only while it breathes.',
+    'After a heal it is useless for a few turns, so cast when nobody can punish it.',
   ],
   counters: [
     'Assassins and scouts that reach the backline delete it instantly.',
-    'Focused damage outpaces the heal — 24 HP is one good hit.',
+    '24 HP is one good hit. Do not let it get touched.',
   ],
 });
 
 unitContent.set('Pyromancer', {
-  archetype: 'Area damage fire mage',
-  lore: 'Fire does not negotiate. Neither does the one who carries it.',
-  mechanics: 'Magic attack (ignores blocking) at range 0-3 for 15 power that burns the target tile AND adjacent tiles — including range 0: it can detonate around itself. 30 HP, no armor, 33% block. Cannot act on the first turn.',
+  archetype: 'The arsonist',
+  lore: 'Solves most problems with fire, occasionally including its own problems.',
+  mechanics: 'Magic that ignores block, range 0 to 3, 15 damage to the target tile and everything next to it. Range 0 means it can go up in flames on purpose. 30 HP, barely armored.',
   tips: [
-    'Punish clumped enemies — every extra unit in the blast is free damage.',
-    'Magic ignores block: pyromancers melt knights that scouts cannot scratch.',
-    'The self-centered blast (range 0) hits everything around the pyromancer — a desperate but real option when surrounded.',
-    'The splash burns your own units too — keep allies out of the blast radius before you cast.',
+    'Wait for the enemy to bunch up, then delete the whole cluster.',
+    'Magic laughs at armor. Burn the knights your scout cannot dent.',
+    'The blast hits your own units too, so keep friends clear before you light it.',
   ],
   counters: [
-    'Spread your units so the splash never hits more than one.',
-    'It is fragile — any unit that reaches it wins the trade.',
+    'Spread out and the splash only ever tags one.',
+    'Fragile. Whoever reaches it wins the trade.',
   ],
 });
 
 unitContent.set('Enchantress', {
-  archetype: 'Crowd control paralyzer',
-  lore: 'She does not raise a blade. She simply decides that yours will not move.',
-  mechanics: 'Paralyzes ALL units within range 1-2 — including your own, so position her where the field catches only enemies. Paralyzed units cannot move or act while she maintains focus. Zero attack power: she wins by removing enemy turns, not by dealing damage. 35 HP, no armor, no block. The paralysis holds only while she concentrates; if she is damaged or acts again (moves, attacks, or turns), it breaks and every paralyzed enemy recovers.',
+  archetype: 'The babysitter',
+  lore: 'Does not need to hurt you. Just needs you to sit down and be quiet.',
+  mechanics: 'Freezes every unit in range 1 to 2, yours included, for as long as she keeps focus. Deals zero damage. She wins by stealing turns, not lives. 35 HP, no armor, no block.',
   tips: [
-    'Paralyze the enemy\'s strongest unit and kill it while it cannot respond.',
-    'Catching two or more units in the field is a massive tempo swing.',
-    'Protect her focus: enemies will try to hit her specifically to break the paralysis.',
+    'Lock down their biggest threat and kill it while it stands there useless.',
+    'Catch two enemies in the field at once and you just won the turn.',
+    'Keep her safe. Hurt her or make her act and the freeze drops.',
   ],
   counters: [
-    'Any successful attack on her breaks her focus and frees everyone she paralyzed.',
-    'She contributes no damage — outnumber the rest of her team.',
+    'A ranged hit from outside her bubble snaps the focus.',
+    'She does no damage, so just outnumber everyone around her.',
   ],
 });
 
 unitContent.set('Assassin', {
-  archetype: 'Melee burst / duelist',
-  lore: 'By the time you count your enemies, the assassin has already chosen which of you dies first.',
-  mechanics: 'Multi-Strike hits ALL adjacent units at once for 18 power — friend and foe alike. Fast (4 move), sturdy for a killer (35 HP, 12 armor, 70% front block). Specialty: Deathblow — usable only when it is the sole Assassin on its team and has fallen below 5 HP: a last-stand self-destruct dealing 99 magic damage (ignores armor and blocking) to itself and every adjacent tile. Excels at diving past the frontline onto fragile backline targets with its 4-tile move.',
+  archetype: 'The problem',
+  lore: 'Already picked which of your units dies first. You were not consulted.',
+  mechanics: 'Hits every adjacent unit at once for 18, friend or foe. Fast (4 move) and weirdly tanky (35 HP, 12 armor, 70% block). Below 5 HP and alone, it can go nuclear: 99 unblockable damage to itself and everything touching it.',
   tips: [
-    'Dive the backline: clerics, pyromancers and witches die to one visit.',
-    'Position between two enemies — Multi-Strike hits both for full damage. But never strike beside your own units: the blades do not discriminate.',
-    'The 70% front block makes it a legitimate duelist, not just a glass cannon.',
-    'A lone Assassin under 5 HP can trigger Deathblow — a 99-damage explosion on itself and adjacent tiles. Don\'t waste a near-dead one retreating if that blast can still win the trade.',
+    'Dive the backline. Clerics and mages die to a single visit.',
+    'Stand between two enemies so one swing clips both.',
+    'Never swing next to your own units. The blades do not read name tags.',
   ],
   counters: [
-    'Magic damage ignores its block.',
-    'Body-block the lanes to your backline so it cannot reach the squishies.',
-    'Finish a lone Assassin below 5 HP at range or clear the tiles around it first — up close, Deathblow deals 99 unblockable damage to everything adjacent.',
+    'Magic ignores its block, so just burn it down.',
+    'Wall off the lanes to your squishies so it cannot get in.',
   ],
 });
 
 unitContent.set('DarkMagicWitch', {
-  archetype: 'Line-piercing dark mage',
-  lore: 'Her spikes do not stop at the first body. Dark magic is patient; it goes through.',
-  mechanics: 'Black Spikes: a magic attack (ignores blocking) that pierces in a straight LINE up to 4 tiles, damaging every unit along it for 24 power — yours included, so never fire through your own ranks. The highest mage damage in the roster. 28 HP, no armor, 20% block. Cannot act on the first turn.',
+  archetype: 'The skewer',
+  lore: 'Her spikes go through the first guy, and the second, and your careful formation.',
+  mechanics: 'Fires a straight line of dark magic up to 4 tiles, ignoring block, 24 damage to every unit in the row. Highest mage damage you have. Also hits your own units in the line, so aim responsibly. 28 HP.',
   tips: [
-    'Line up your shot: two or three enemies in a row take full damage each.',
-    'Magic through a knight wall — the wall itself becomes the target lane.',
-    'Keep her at maximum range; everything that reaches her kills her.',
+    'Line up two or three enemies and cook them all at once.',
+    'Punch through a knight wall. The wall is just the first target.',
+    'Keep her far back. Everything that reaches her kills her.',
   ],
   counters: [
-    'Never stand in a line against a witch.',
-    'She is the softest target in the roster — any pressure forces her back.',
+    'Never stand in a straight line against a witch.',
+    'Softest thing on the field. Any pressure sends her running.',
   ],
 });
