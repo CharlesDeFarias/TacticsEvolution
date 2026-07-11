@@ -355,16 +355,12 @@ async function buildSquad() {
   const loadout = currentMission.loadout;
   const seedUnits = loadout.mode === 'semi' ? [ ...loadout.required ] : [];
 
-  // The 'campaign' game type only offers units the player owns. The mission's
-  // featured unit is unowned, so pass it as extraGrants to keep it saveable.
-  const extraGrants = new Map();
-  for (const u of (loadout.required ?? []))
-    extraGrants.set(u.type, (extraGrants.get(u.type) ?? 0) + 1);
-
+  // NOTE: restricting this to only unlocked units is deferred — a dedicated
+  // 'campaign' game type with included:0 crashes boot-time set validation
+  // (no valid default set exists at zero grants). droplessGray for now.
   const setBuilder = await Tactics.editSet({
-    gameType: 'campaign',
+    gameType: 'droplessGray',
     set: { units:seedUnits },
-    extraGrants,
   });
 
   /*
@@ -408,8 +404,7 @@ const SCRIM_SLOTS = 10;
  */
 async function buildScrimmage() {
   // Player squad: free pick from owned units (same rules as free missions).
-  // Scrimmage has no featured unit: the builder offers only owned units.
-  const setBuilder = await Tactics.editSet({ gameType:'campaign', set:{ units:[] } });
+  const setBuilder = await Tactics.editSet({ gameType:'droplessGray', set:{ units:[] } });
   if (setBuilder.isCancelled)
     return;   // user cancelled the builder - stay on the scrimmage panel
 
