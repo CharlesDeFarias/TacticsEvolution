@@ -22,12 +22,15 @@ export default class UnitInfo extends Modal {
     const esc = s => { const d = document.createElement('i'); d.textContent = s; return d.innerHTML; };
     const content = unitContent.get(unit.type);
     const hp = unit.health + unit.mHealth;
-    const stats = `
+    // Pseudo-units (e.g. the turn-indicator Trophy) lack combat stats;
+    // omit the stats row entirely rather than render NaN values.
+    const hasStats = Number.isFinite(unit.power) && Number.isFinite(unit.armor) && Number.isFinite(unit.blocking);
+    const stats = hasStats ? `
       <DIV class="stats">
         HP ${hp}/${unit.health} &nbsp; Power ${unit.power + unit.mPower} &nbsp;
         Armor ${unit.armor + unit.mArmor} &nbsp; Block ${unit.blocking + unit.mBlocking}%
         ${unit.directional === false ? ' (all sides)' : ' (front)'}
-      </DIV>`;
+      </DIV>` : '';
     const body = content ? `
       <DIV class="archetype">${esc(content.archetype)}</DIV>
       <P class="lore">${esc(content.lore)}</P>
