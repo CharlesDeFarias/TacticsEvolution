@@ -58,6 +58,8 @@ export default class GameSettings extends Modal {
           <LABEL><INPUT type="radio" name="gameSpeed" value="2"> 2x</LABEL>
           <LABEL><INPUT type="radio" name="gameSpeed" value="3"> 3x</LABEL>
           <LABEL><INPUT type="radio" name="gameSpeed" value="4"> 4x</LABEL>
+          <LABEL><INPUT type="radio" name="gameSpeed" value="8"> 8x</LABEL>
+          <LABEL><INPUT type="radio" name="gameSpeed" value="16"> 16x (max)</LABEL>
         </DIV>
         <DIV class="row fullscreen">
           <DIV class="label">Full Screen</DIV>
