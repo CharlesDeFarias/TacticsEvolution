@@ -60,6 +60,7 @@ unitContent.set('Pyromancer', {
     'Punish clumped enemies — every extra unit in the blast is free damage.',
     'Magic ignores block: pyromancers melt knights that scouts cannot scratch.',
     'The self-centered blast (range 0) hits everything around the pyromancer — a desperate but real option when surrounded.',
+    'The splash burns your own units too — keep allies out of the blast radius before you cast.',
   ],
   counters: [
     'Spread your units so the splash never hits more than one.',
@@ -70,7 +71,7 @@ unitContent.set('Pyromancer', {
 unitContent.set('Enchantress', {
   archetype: 'Crowd control paralyzer',
   lore: 'She does not raise a blade. She simply decides that yours will not move.',
-  mechanics: 'Paralyzes ALL enemies within range 1-2 — they cannot move or act while she maintains focus. Zero attack power: she wins by removing enemy turns, not by dealing damage. 35 HP, no armor, no block. The paralysis holds only while she concentrates; if she is damaged or acts again (moves, attacks, or turns), it breaks and every paralyzed enemy recovers.',
+  mechanics: 'Paralyzes ALL units within range 1-2 — including your own, so position her where the field catches only enemies. Paralyzed units cannot move or act while she maintains focus. Zero attack power: she wins by removing enemy turns, not by dealing damage. 35 HP, no armor, no block. The paralysis holds only while she concentrates; if she is damaged or acts again (moves, attacks, or turns), it breaks and every paralyzed enemy recovers.',
   tips: [
     'Paralyze the enemy\'s strongest unit and kill it while it cannot respond.',
     'Catching two or more units in the field is a massive tempo swing.',
@@ -85,10 +86,10 @@ unitContent.set('Enchantress', {
 unitContent.set('Assassin', {
   archetype: 'Melee burst / duelist',
   lore: 'By the time you count your enemies, the assassin has already chosen which of you dies first.',
-  mechanics: 'Multi-Strike hits ALL adjacent enemies at once for 18 power. Fast (4 move), sturdy for a killer (35 HP, 12 armor, 70% front block). Specialty: Deathblow — usable only when it is the sole Assassin on its team and has fallen below 5 HP: a last-stand self-destruct dealing 99 magic damage (ignores armor and blocking) to itself and every adjacent tile. Excels at diving past the frontline onto fragile backline targets with its 4-tile move.',
+  mechanics: 'Multi-Strike hits ALL adjacent units at once for 18 power — friend and foe alike. Fast (4 move), sturdy for a killer (35 HP, 12 armor, 70% front block). Specialty: Deathblow — usable only when it is the sole Assassin on its team and has fallen below 5 HP: a last-stand self-destruct dealing 99 magic damage (ignores armor and blocking) to itself and every adjacent tile. Excels at diving past the frontline onto fragile backline targets with its 4-tile move.',
   tips: [
     'Dive the backline: clerics, pyromancers and witches die to one visit.',
-    'Position between two enemies — Multi-Strike hits both for full damage.',
+    'Position between two enemies — Multi-Strike hits both for full damage. But never strike beside your own units: the blades do not discriminate.',
     'The 70% front block makes it a legitimate duelist, not just a glass cannon.',
     'A lone Assassin under 5 HP can trigger Deathblow — a 99-damage explosion on itself and adjacent tiles. Don\'t waste a near-dead one retreating if that blast can still win the trade.',
   ],
@@ -102,7 +103,7 @@ unitContent.set('Assassin', {
 unitContent.set('DarkMagicWitch', {
   archetype: 'Line-piercing dark mage',
   lore: 'Her spikes do not stop at the first body. Dark magic is patient; it goes through.',
-  mechanics: 'Black Spikes: a magic attack (ignores blocking) that pierces in a straight LINE up to 4 tiles, damaging every enemy along it for 24 power — the highest mage damage in the roster. 28 HP, no armor, 20% block. Cannot act on the first turn.',
+  mechanics: 'Black Spikes: a magic attack (ignores blocking) that pierces in a straight LINE up to 4 tiles, damaging every unit along it for 24 power — yours included, so never fire through your own ranks. The highest mage damage in the roster. 28 HP, no armor, 20% block. Cannot act on the first turn.',
   tips: [
     'Line up your shot: two or three enemies in a row take full damage each.',
     'Magic through a knight wall — the wall itself becomes the target lane.',
