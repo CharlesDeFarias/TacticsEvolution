@@ -1,0 +1,63 @@
+# Tactics Campaign — Session Log
+
+Newest first. Each entry: what was done, what's open, decisions pending for Charles.
+
+---
+
+## 2026-07-11 — Polish pass (speed, dev bypass, voice) + a reverted feature
+
+**Done (all committed to `master`; final tip `b212e7b`):**
+- **Game speed 8x + 16x** options added (`GameSettings.js`); practical max is 16x.
+- **16x attack visibility fix** — attack swing + damage/health-drain floored to ≤4x
+  (`ATTACK_SPEED_CAP` in `Game.js._performAction`); movement and turns keep full speed.
+  Charles's complaint: at 16x the hit landed but was invisible. Fixed.
+- **Dev bypass to play/complete locked missions** — `getCampaign` returns
+  `devMode: NODE_ENV==='development'`; client renderMap lets locked nodes open; server
+  `completeCampaignMission` skips the lock check in dev. Auto-off in production. Charles
+  wants "play any game before unlocking it" now, removed later.
+- **Win registration confirmed working** — Charles won Basic training; DIAG showed
+  `winnerId=1 playerTeamId=1`, "Victory! Unlocked: Knight ×3, Scout ×1", next level
+  unlocked. Also reset `gameEnded=false` per launch as a latent-bug guard (removed the
+  temporary DIAG alert after).
+- **All 7 unit guides rewritten in Charles's voice** (`unitContent.js`) — short, comedic,
+  NO em-dashes. Charles approved the voice ("copy looks good"). Test archetype length
+  minimum relaxed (short labels like "The wall").
+
+**Reverted (crashed, understood):**
+- **Unlocked-only squad builder** — attempted a `campaign` game type with `included:0`
+  so the picker only offers owned units. It **crash-loops the server at boot**: set
+  validation rejects every default set at zero grants ("No sets remain for Campaign").
+  Reverted the game type + the two `editSet` call sites back to `droplessGray`. The
+  `extraGrants` plumbing (core.js `editSet` passthrough + SetBuilder `_effectiveGrants`)
+  is kept DORMANT for a proper fix. **Squad builder currently shows all gray units again.**
+
+**Open / next session (in priority order):**
+1. **Unlocked-only squad builder (redo).** Needs to sidestep boot-time set validation —
+   options: (a) skip set validation for a customizable "campaign" type, (b) give the
+   type a valid throwaway default set while keeping `included:0` for the picker, or
+   (c) filter availability inside UnitPicker without the `included:0` game type. Server
+   already enforces the real rule (`validateLoadout` exempts mission-required units,
+   checks extras vs owned) — this is a client DISPLAY fix only. Dormant `extraGrants`
+   plumbing is ready to thread the featured (unowned) unit as saveable.
+2. **Each mission should have a sensible starting roster made only of already-unlocked
+   heroes** (Charles's request, paired with #1). Pre-seed loadouts from owned units.
+3. **Stuck-turns / enemy-skip bug (deferred).** Charles has hit, more than once: cannot
+   move/attack and everything freezes; and enemy turns that seem to skip for no reason.
+   Needs repro notes (unit + action + whose turn) to chase.
+
+**Decisions pending for Charles:** none blocking — priorities above are agreed; just
+needs the builder-restriction approach chosen when we pick it up (I'll recommend (b)).
+
+---
+
+## 2026-07-09/10 — Campaign MVP (iter 1) + tutorial arc (iter 2)
+
+Both iterations designed (brainstorm → spec → plan), built task-by-task with two-stage
+review (spec + code quality), E2E-verified in browser, and **merged to `master`**.
+- **Iter 1 (MVP):** branching campaign map, account-wide unit grants, bot difficulty,
+  `PlayerCampaign` model, `getCampaign`/`completeCampaignMission`, squad picker,
+  scrimmage groundwork. Milestone: clear the chapter → own the full TAO classic set.
+- **Iter 2 (tutorial arc):** one-character-per-mission restructure, `unitContent.js`
+  teaching module, tutorial briefings, unit-info ⓘ overlay in ALL game modes, scrimmage
+  vs AI (no rewards), native gold/bronze theme, 3x/4x speed + campaign 2x default.
+- Specs: `docs/superpowers/specs/`. Plans: `docs/superpowers/plans/`.

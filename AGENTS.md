@@ -1,0 +1,169 @@
+# AGENTS.md — instructions for AI coding agents
+
+This repo is worked on by **two agents plus a human**: OpenAI **Codex**, **Claude Code**,
+and **Charles** (owner). Read this file fully before touching anything. It is the canonical
+guide; `CLAUDE.md` points here.
+
+---
+
+## 0. Hard constraints (read before you plan)
+
+- **You almost certainly cannot run the app.** The dev stack is Docker (Node server +
+  DynamoDB container) and the game only runs in a browser. If your sandbox has no Docker
+  or no browser, **do not try to verify runtime behavior yourself and do not claim a
+  runtime change "works."** Your job ends at code + the checks in §2. Hand runtime
+  verification to Charles or Claude Code (see §1).
+- **Never conclude a client-code change works by looking at the running app.** Webpack
+  watch is **broken on this Windows bind mount** — the browser serves a **stale bundle**
+  until a human runs `docker compose restart app` (~50s) and hard-reloads. A running app
+  you didn't just rebuild is lying to you.
+- **The test suite is the only automated gate. Keep it green.** `npm test` must pass
+  (currently 21 tests). There is no CI and `npm run lint` uses deprecated tslint — do not
+  rely on it.
+- **This is a large upstream fork.** Most of `src/` is the original Tactics Arena Online
+  engine. Match existing patterns; do not restructure, reformat, or "modernize" engine
+  code. Additive, surgical changes only.
+
+---
+
+## 1. Who does what (division of labor)
+
+**Codex's role is execution offload, not design.** Charles drives with Claude (and Fable
+for high-level planning). Claude/Fable scope and spec the work; **Codex executes bounded,
+pre-specified tasks that are verifiable without a browser** — so Claude's token budget
+goes to planning/judgment and Charles can run tasks in parallel. Codex does **not** make
+design decisions, choose balance/content, or restructure the architecture. If a task
+reaches you underspecified, ask for the spec rather than guessing.
+
+| Work | Owner | Why |
+|---|---|---|
+| Pure-logic modules, data files, tests, TS models — anything verifiable by `npm test` / `npx tsc` | **Codex** (primary executor) | No Docker/browser needed; deterministic, testable; offloads Claude tokens |
+| Design, planning, campaign content/balance, product direction | **Charles + Claude + Fable** | Judgment calls; Codex executes the result, doesn't originate it |
+| Engine edits (`src/tactics/*`), anything needing the running game rendered | **Claude Code + Charles** | Requires Docker rebuild + browser E2E |
+| Browser E2E, "does it actually render/play" verification | **Charles** (drives) or **Claude Code** (Browser MCP) | Codex can't drive a browser |
+
+**Task intake:** bounded tasks for Codex live in `docs/codex-tasks/` — each has explicit
+files, a scope boundary, and a `npm test`-checkable success criterion. Pick the
+lowest-numbered open one unless told otherwise. If you finish a change that still *needs*
+runtime verification, end with a copy-pasteable **handoff note** (what to rebuild, what to
+click, what "correct" looks like). Never silently assume a runtime change works.
+
+---
+
+## 2. Your feedback loop (what you CAN run)
+
+Run from repo root. These need Node ≥22 (host), no Docker:
+
+```bash
+npm test              # node:test — the 21-test gate. Fast. Run this constantly.
+npx tsc               # typecheck + compile src/models/*.ts -> .js (gitignored output)
+node --check <file>   # syntax check a single JS file before committing
+```
+
+- `npm test` covers the **pure** campaign logic, campaign data validity, unit-content
+  completeness, and bot-difficulty math. New logic should come with a test here.
+- After editing any `src/models/*.ts`, run `npx tsc` (the runtime imports the compiled
+  `.js`, which is gitignored and rebuilt in the container — but tsc catches type errors).
+- `npm run build` (webpack) technically works but is slow and not needed for logic work;
+  the human's `docker compose restart app` rebuilds the client bundle anyway.
+
+**Do NOT run** (unless you actually have Docker and are told to): `docker compose *`,
+`npm start`, `npm run watch`, `npm run dist`. Deleting `src/data/ddb/` wipes local
+save/progress — never do it without explicit instruction.
+
+---
+
+## 3. Architecture map
+
+**Campaign layer (ours — safe to change, well-bounded):**
+- `src/server/campaign/logic.js` — pure rules: mission graph, availability, loadout
+  validation, rewards. **Import-free. Fully unit-tested.** The ideal Codex surface.
+- `src/data/files/game/campaign.json` — mission definitions (the tutorial arc). Validated
+  at server boot by `indexCampaign`; a malformed file **crashes boot**. Covered by tests.
+- `src/tactics/unitContent.js` — per-unit teaching copy (lore/mechanics/tips/counters),
+  import-free, consumed by the campaign briefing AND the in-game unit-info overlay.
+- `src/models/PlayerCampaign.ts` — per-player progress model (mirrors `PlayerAvatars.ts`).
+- `src/server/GameService.js` — the `getCampaign` / `completeCampaignMission` handlers
+  (added to the existing `game` service; the rest of the file is upstream).
+- `src/data/DynamoDBAdapter/GameAdapter.js` — campaign load + `PlayerCampaign` persistence
+  (our additions mirror the `PlayerAvatars` pair; the rest is upstream).
+- `src/client/GameClient.js` — two campaign request wrappers (rest upstream).
+- `src/campaign-app.js` + `static/campaign.html` + `src/campaign.scss` — the campaign page
+  (map, briefing, battle launch, scrimmage). Client-side; needs a rebuild to see.
+- `src/components/Modal/UnitInfo.js` + `.scss`, `src/tactics/unitInfoButton.js` — the
+  in-game unit-guide overlay (all game modes).
+- `test/*.test.js` — the node:test suite.
+
+**Upstream engine (shared, fragile — surgical edits only, human-verified):**
+- `src/tactics/Game.js`, `GameState.js`, `Board.js`, `Unit.js`, `Unit/*.js`, `Bot.js`,
+  `botFactory.js` — core game loop, rendering, unit behavior, AI. Our only edits here are
+  tiny and marked (e.g. `ATTACK_SPEED_CAP` in `Game.js`, difficulty in `botFactory.js`).
+- `src/components/Modal/SetBuilder.js`, `UnitPicker.js`, `Modal.js` — shared UI used by
+  the lobby too; changes here can break the lobby. Verify both paths.
+
+---
+
+## 4. Coding conventions
+
+- **Match the surrounding file.** Indentation, naming, idioms. Do not introduce new
+  libraries, formatters, or build steps.
+- **Tests are the contract.** Add/adjust `test/*.test.js` for logic changes; keep all
+  green before committing.
+- **TS lives in `src/models/` only.** Author `.ts`; the compiled `.js` is gitignored.
+- **Player-facing copy voice** (unit guides, briefings): short, plain, a comedic edge,
+  and **no em-dashes** (Charles considers em-dashes an AI tell). See `unitContent.js` for
+  the target voice. Lore fields are placeholders Charles will rewrite.
+- **Server is the security boundary.** Client validation is UX only; never relax a
+  server-side check to make the client happy. `completeCampaignMission` already enforces
+  the real rules.
+
+---
+
+## 5. Known crash traps (do not rediscover these)
+
+- **`included:0` on every unit of a game type crashes boot.** Server set-validation
+  rejects every default set at zero grants ("No sets remain") and fail-fasts. This blocked
+  the "unlocked-only squad builder" (see §7). A game type needs at least one valid default
+  set.
+- **jQuery 1.12 treats `$(asyncFunction)` as a CSS selector** — it silently never runs.
+  Use a sync ready callback that calls your async init.
+- **Server-connected pages need `window.AUTO_CONNECT = true`** before `tactics.min.js` in
+  the HTML, or the websocket never opens and the page hangs pre-auth.
+- **Constructing `GameSettingsModal` overwrites `game.speed`** via its `restore()`. Set any
+  custom default speed AFTER the modal is built, gated on `gameConfig.gameSpeed === 'auto'`.
+- **A malformed `campaign.json` crashes server boot** (fail-fast by design). If boot dies,
+  suspect the last data edit.
+
+---
+
+## 6. Branch & commit convention (two agents, one repo)
+
+- **Do not commit directly to `master` for anything nontrivial.** Use a short-lived branch:
+  `codex/<topic>` or `claude/<topic>`. Keep `master` buildable and test-green at all times.
+- **Small, focused commits.** One logical change each. Run `npm test` before every commit.
+- **Avoid editing the same file as the other agent in parallel.** Check `git log`/branches
+  first. Coordinate through `docs/SESSION-LOG.md`.
+- Commit message: imperative subject line; body explains the why. Charles reviews/merges.
+- **Never** commit real secrets. `.env` holds dummy dev keys only.
+
+---
+
+## 7. Where the truth lives + current open work
+
+- `docs/DECISIONS.md` — locked decisions + engine truths. Read before designing.
+- `docs/SESSION-LOG.md` — dated log of what was done / what's open. **Update it** when you
+  finish meaningful work.
+- `docs/superpowers/specs/` and `docs/superpowers/plans/` — the campaign design specs and
+  task-by-task implementation plans (how the current code came to be).
+
+**Open work (as of 2026-07-11), priority order:**
+1. **Redo the "unlocked-only squad builder."** Goal: the campaign squad builder should
+   offer only heroes the player has unlocked (today it shows all gray units). Blocked
+   before by the `included:0` boot crash (§5). Sidestep it — e.g. give a `campaign` game
+   type a valid throwaway default set while keeping `included:0` for the picker, or filter
+   availability in `UnitPicker` without the game-type trick. The dormant `extraGrants`
+   plumbing (`core.js` `editSet` + `SetBuilder`) is ready to thread the mission's featured
+   (unowned) unit through as saveable. Server already enforces the real rule.
+2. **Per-mission starting roster from only-unlocked heroes** (pairs with #1).
+3. **Deferred battle bug:** occasional stuck turns (can't move/attack, everything freezes)
+   and enemy turns that seem to skip. Needs a reproduction (unit + action + whose turn).

@@ -1,0 +1,23 @@
+# Codex task queue
+
+Bounded, pre-specified tasks for **Codex** to execute — the mechanism that offloads
+execution from Claude so Charles can run work in parallel. See `../../AGENTS.md` §1.
+
+## How it works
+- Claude / Fable (or Charles) write a numbered task file here: `NNN-short-slug.md`.
+- Each task is **self-contained and verifiable without a browser**: explicit files to
+  touch, a clear scope boundary, and a success criterion Codex can check with `npm test`
+  and/or `npx tsc`.
+- Codex picks the lowest-numbered **Open** task, does exactly that, keeps `npm test` green,
+  commits on a `codex/<slug>` branch, and updates the task's status to **Done (needs
+  review)** with a one-line result + any handoff note.
+- Charles/Claude review and merge.
+
+## What does NOT belong here
+Design decisions, balance/content choices, engine refactors, or anything whose "done"
+can only be judged by running the game in a browser. Those stay with Charles + Claude.
+
+## Index
+| # | Task | Status |
+|---|------|--------|
+| 001 | Extract campaign client logic into a pure, tested module | Open |
