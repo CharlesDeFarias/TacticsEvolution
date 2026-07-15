@@ -20,5 +20,7 @@ can only be judged by running the game in a browser. Those stay with Charles + C
 ## Index
 | # | Task | Status |
 |---|------|--------|
-| 001 | Extract campaign client logic into a pure, tested module | Open |
-| 002 | Ward teaching content (BarrierWard + LightningWard) | Open |
+| 001 | Extract campaign client logic into a pure, tested module | Done (merged 28050b5) |
+| 002 | Ward teaching content (BarrierWard + LightningWard) | Done (merged 28050b5) |
+| 003 | `campaign` game type + boot-validation regression test | Open |
+| 004 | Teaching content: golems + DragonTyrant | Open |
