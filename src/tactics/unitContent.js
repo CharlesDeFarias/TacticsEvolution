@@ -143,3 +143,67 @@ unitContent.set('LightningWard', {
     'Catch it while channeling and it has no attack tiles.',
   ],
 });
+
+unitContent.set('MudGolem', {
+  archetype: 'The sinkhole',
+  lore: 'A walking mudslide that heard about roads and declined the premise.',
+  mechanics: '60 HP, no armor, no block. Waits out its first turn, then teleports up to 5 tiles and punches adjacent targets for 20. If your team has only one Mud Golem, Quake hits every unit 1 to 3 tiles away for 15, 10, or 5 ground damage by distance.',
+  tips: [
+    'Quake when it tags a crowd, not when it politely taps one guy.',
+    'It hits your own units too. Count friends before you make the floor angry.',
+    'Teleport behind the line, then force the enemy to waste real attention on mud.',
+  ],
+  counters: [
+    'Spread out. Quake gets sad when nobody stands together.',
+    'Zero armor and zero block means focus fire works fine once it commits.',
+    'A second friendly Mud Golem shuts off Quake, which is hilarious and also important.',
+  ],
+});
+
+unitContent.set('StoneGolem', {
+  archetype: 'The bricklayer',
+  lore: 'Believes every problem can be solved by adding more rock to the problem.',
+  mechanics: '60 HP, 30 armor, no block, moves 2. Shell is a focus effect at range 0 to 1 that gives +30 armor to every non-shrub unit on the target tile and adjacent tiles. If Stone acts or gets interrupted, the armor drops.',
+  tips: [
+    'Shell a packed front line and watch the math become rude.',
+    'It can shell itself. Sometimes the rock needs more rock.',
+    'Keep Stone still after casting. Moving is just cancelling with extra steps.',
+  ],
+  counters: [
+    'Hit the Stone Golem to break focus. Hitting the armored target is the long way around.',
+    'Do not stand enemies next to its target unless you enjoy donating armor.',
+    'It is slow and has no block, so make it defend the wrong place.',
+  ],
+});
+
+unitContent.set('FrostGolem', {
+  archetype: 'The freezer',
+  lore: 'A cold, patient lump that makes one enemy reconsider having a turn.',
+  mechanics: '60 HP, no armor, no block. Moves 2 and paralyzes one unit from 1 to 4 tiles away for as long as it keeps focus. The frozen unit cannot act. Frost does no damage, because apparently that would be rude.',
+  tips: [
+    'Freeze the scariest enemy, then handle everyone else while it decorates the board.',
+    'Range 4 lets it work from behind the adults.',
+    'Protect the golem. If Frost loses focus, the target gets its life choices back.',
+  ],
+  counters: [
+    'Hit Frost to break focus and thaw the target.',
+    'It has no armor and no block, so pressure gets very convincing.',
+    'Paralyze does not kill anything. Make the rest of the team pay rent.',
+  ],
+});
+
+unitContent.set('DragonTyrant', {
+  archetype: 'The fire lane',
+  lore: 'A dragon with a commute, a temper, and no concept of friendly traffic.',
+  mechanics: '68 HP, 16 armor, 40 block. Waits out its first turn, then teleports up to 4 tiles. Fires 28 magic in a straight line up to 3 tiles, but line of sight means the first unit in the lane takes it. Friend, enemy, volunteer, same paperwork.',
+  tips: [
+    'Teleport until the first body in the lane is the one you actually want roasted.',
+    'Magic ignores block, so shield walls are more of a suggestion.',
+    'Keep allies out of the lane. The dragon is not reading jerseys.',
+  ],
+  counters: [
+    'Screen it with a tanky unit. The first body in line eats the fire.',
+    'Its range is only 3, so force awkward teleports before it gets paid.',
+    'It waits on turn one. Use that quiet moment before the barbecue starts.',
+  ],
+});

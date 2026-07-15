@@ -1,6 +1,7 @@
 # 004 — Teaching content: golems + DragonTyrant
 
-**Status:** Open
+**Status:** Done (needs review)
+**Result:** Added MudGolem, StoneGolem, FrostGolem, and DragonTyrant teaching content with GOLD_UNITS completeness coverage.
 **Branch:** `codex/golem-tyrant-teaching-content`
 **Verifiable without a browser:** yes
 

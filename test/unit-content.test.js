@@ -8,8 +8,12 @@ const GRAY_ARCHETYPES = [
   'BarrierWard', 'LightningWard',
 ];
 
-test('every gray archetype has complete content', () => {
-  for (const type of GRAY_ARCHETYPES) {
+const GOLD_UNITS = [
+  'MudGolem', 'StoneGolem', 'FrostGolem', 'DragonTyrant',
+];
+
+const assertCompleteContent = unitTypes => {
+  for (const type of unitTypes) {
     const content = unitContent.get(type);
     assert.ok(content, `missing content for ${type}`);
     // archetype is a short punchy label; lore/mechanics carry the real text.
@@ -22,6 +26,14 @@ test('every gray archetype has complete content', () => {
         assert.ok(content[field].length >= minLength[field], `${type}.${field} too short`);
     }
   }
+};
+
+test('every gray archetype has complete content', () => {
+  assertCompleteContent(GRAY_ARCHETYPES);
+});
+
+test('every gold teaching unit has complete content', () => {
+  assertCompleteContent(GOLD_UNITS);
 });
 
 test('every campaign unit type has content', async () => {
