@@ -4,6 +4,31 @@ Newest first. Each entry: what was done, what's open, decisions pending for Char
 
 ---
 
+## 2026-07-11 (later) — Codex collaboration prep + Fable deep review
+
+**Done (committed: 9e0b957, da775cf, 2f7271b):**
+- Repo prepared for two-agent work: `AGENTS.md` (canonical agent guide; Codex reads it),
+  `CLAUDE.md` (pointer + Claude-specific notes), `docs/codex-tasks/` queue with README.
+- **Codex role locked (Charles):** execution offload of bounded, browser-free,
+  test-verifiable tasks. Claude + Fable do planning/design. 2 lanes max (Claude + ONE
+  Codex task), never touching the same files.
+- **Fable deep review** (12-question interview) → goals distilled into `docs/ROADMAP.md`:
+  official-TAO-grade ambition / career piece / reusable foundation (reskin + fuzzy
+  omnigame); lore session SOON (core to vision); full-roster campaign eventually; his fun
+  = designing + orchestrating; asset replacement planned (pre-public prerequisite);
+  stuck-turns bug = session-killer → instrument-then-fix.
+- **Next 4 tasks lined up** (ROADMAP.md): Codex 001 (extract campaign client logic) ∥
+  lore session (Claude+Charles) → builder+rosters+bug-instrumentation (Claude, after 001
+  merges) ∥ chapter-2 design→Codex data execution.
+- **Codex kicked off** with tasks 001 + 002 (002 unblocked — ward mechanics research has
+  no design dependency; kickoff paste-text handed to Charles).
+
+**Open:** await Codex branches (`codex/extract-campaign-client-logic`,
+`codex/ward-teaching-content`) → review/merge + 30s browser smoke for 001's rewire.
+Lore session ready to start any time in parallel.
+
+---
+
 ## 2026-07-11 — Polish pass (speed, dev bypass, voice) + a reverted feature
 
 **Done (all committed to `master`; final tip `b212e7b`):**
