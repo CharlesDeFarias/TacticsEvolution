@@ -1,6 +1,7 @@
 # 001 — Extract campaign client logic into a pure, tested module
 
-**Status:** Open
+**Status:** Done (needs review)
+**Result:** Extracted campaign loadout/scrimmage squad generation into `src/tactics/campaignClientLogic.js` with node:test coverage and a mechanical campaign-app rewire.
 **Branch:** `codex/extract-campaign-client-logic`
 **Verifiable without a browser:** yes (the extracted logic is pure; the rewire is mechanical)
 

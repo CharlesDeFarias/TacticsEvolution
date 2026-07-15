@@ -4,6 +4,7 @@ import { gameConfig } from 'config/client.js';
 import popup from 'components/popup.js';
 import GameSettingsModal from 'components/Modal/GameSettings.js';
 import { indexCampaign, availableMissionIds, validateLoadout, rewardsFor } from 'server/campaign/logic.js';
+import { buildAutoLoadout, buildRandomSquad } from 'tactics/campaignClientLogic.js';
 import unitContent from 'tactics/unitContent.js';
 import attachUnitInfoButton from 'tactics/unitInfoButton.js';
 
@@ -218,7 +219,7 @@ function bindBriefing() {
 
     const playerUnits = currentMission.loadout.mode === 'scripted'
       ? currentMission.loadout.units.map(u => ({ ...u }))
-      : buildAutoLoadout(currentMission);
+      : buildAutoLoadout(currentMission, campaign.units);
 
     launchMission(playerUnits).catch(error => {
       // Restore a usable map view if the launch fails part-way.
@@ -322,31 +323,6 @@ function renderCharacterSection(type) {
 }
 
 /*
- * Quick-start loadout for the Fight button on semi/free missions: required
- * units joined by owned units (unlock order) up to freeSlots, placed on open
- * row-2 tiles. Coexists with buildSquad(), the curated path behind the
- * "Build squad" button — Fight = fast default, Build squad = player's choice.
- */
-function buildAutoLoadout(mission) {
-  const units = (mission.loadout.required ?? []).map(u => ({ ...u }));
-  const taken = new Set(units.map(u => u.assignment.join(',')));
-  const openSlots = [
-    [5,2],[4,2],[6,2],[3,2],[7,2],[2,2],[8,2],[1,2],[9,2],[0,2],[10,2],
-  ].filter(a => !taken.has(a.join(',')));
-
-  let free = mission.loadout.freeSlots ?? 0;
-  for (const [ type, count ] of campaign.units) {
-    for (let i = 0; i < count; i++) {
-      if (free === 0 || openSlots.length === 0) break;
-      units.push({ assignment:openSlots.shift(), type });
-      free--;
-    }
-  }
-
-  return units;
-}
-
-/*
  * Opens the real squad builder for semi/free missions.  Required units (semi
  * mode only) are seeded onto the board so the player edits around them; free
  * missions start from an empty board.
@@ -423,30 +399,9 @@ async function buildScrimmage() {
   const enemyMode = $('INPUT[name=scrim-enemy]:checked').val();
   const enemyUnits = enemyMode === 'mirror'
     ? units.map(u => ({ ...u }))
-    : buildRandomSquad(units.length);
+    : buildRandomSquad(units.length, campaign.units);
 
   return launchScrimmage(units, enemyUnits, difficulty);
-}
-
-/*
- * Random legal picks from the player's owned pool (respecting owned counts),
- * placed on the same open row-2 tiles buildAutoLoadout() uses.
- */
-function buildRandomSquad(count) {
-  const pool = [];
-  for (const [ type, owned ] of campaign.units)
-    for (let i = 0; i < owned; i++) pool.push(type);
-
-  const picks = [];
-  while (picks.length < count && pool.length) {
-    const i = Math.floor(Math.random() * pool.length);
-    picks.push(pool.splice(i, 1)[0]);
-  }
-
-  const openSlots = [
-    [5,2],[4,2],[6,2],[3,2],[7,2],[2,2],[8,2],[1,2],[9,2],[0,2],[10,2],
-  ];
-  return picks.map((type, i) => ({ type, assignment:openSlots[i] }));
 }
 
 async function launchScrimmage(playerUnits, enemyUnits, difficulty) {
