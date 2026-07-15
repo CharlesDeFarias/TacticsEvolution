@@ -157,6 +157,9 @@ $(() => {
       if (window.getComputedStyle(event.target).cursor !== 'pointer')
         return;
 
+      // Unmapped buttons (e.g. unit-info) manage their own listeners.
+      if (!handler) return;
+
       handler($button);
 
       Tactics.playSound('select');

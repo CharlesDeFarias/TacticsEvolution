@@ -156,6 +156,10 @@ async function init() {
       if (window.getComputedStyle(event.target).cursor !== 'pointer')
         return;
 
+      // Buttons without a mapped handler (e.g. the unit-info button, which
+      // manages its own listener) must not crash the shared click handler.
+      if (!handler) return;
+
       handler($button);
 
       Tactics.playSound('select');
