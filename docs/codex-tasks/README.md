@@ -21,4 +21,4 @@ can only be judged by running the game in a browser. Those stay with Charles + C
 | # | Task | Status |
 |---|------|--------|
 | 001 | Extract campaign client logic into a pure, tested module | Open |
-| 002 | Ward teaching content (BarrierWard + LightningWard) | Blocked (post ch.2 design) |
+| 002 | Ward teaching content (BarrierWard + LightningWard) | Open |

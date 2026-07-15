@@ -1,7 +1,7 @@
 # 002 — Ward teaching content (BarrierWard + LightningWard)
 
-**Status:** Blocked (starts after the chapter-2 design session names these units' role;
-mechanics research can be done any time)
+**Status:** Open (mechanics/tips/counters derive from engine code — no design dependency;
+lore stays a one-line placeholder as with all units)
 **Branch:** `codex/ward-teaching-content`
 **Verifiable without a browser:** yes
 
