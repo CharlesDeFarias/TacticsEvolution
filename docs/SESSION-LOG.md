@@ -4,6 +4,27 @@ Newest first. Each entry: what was done, what's open, decisions pending for Char
 
 ---
 
+## 2026-07-11 (Codex rounds 1+2 merged)
+
+- **Codex tasks 001-004 all reviewed and merged to master** (28050b5, c22abf1; 28 tests
+  green). 001 extraction faithful; 002/004 teaching content evidence-verified; 003
+  delivered the `campaign` game type (Knight included:1 + single-Knight default set —
+  the working fix for the included:0 boot crash) AND a boot-parity regression test that
+  now guards ALL game types' default sets at `npm test` time. `archived:true` verified:
+  hides lobby lists, still loadable by id — exactly what the builder wiring needs.
+- Tasks 005 (remaining roster teaching content) + 006 (extract briefing/map helpers)
+  queued. After 006 merges, Claude's builder wiring (editSet → 'campaign' + extraGrants)
+  has everything it needs and no file conflicts.
+- **BUG NOTED (Charles, recurring symptom):** campaign page sometimes shows NO mission
+  nodes — only the Home button (which works). Root cause both times so far: the game
+  server was DOWN (Docker Desktop crash) while the PWA served the cached page shell; init
+  hangs pre-socket so the map never renders. Docker Desktop died a THIRD time today
+  (same stale-socket pattern). TODO (Claude lane, small): make the campaign page show a
+  visible "can't reach the game server" state instead of a silent empty map — this has
+  fooled Charles twice.
+
+---
+
 ## 2026-07-11 (later) — Codex collaboration prep + Fable deep review
 
 **Done (committed: 9e0b957, da775cf, 2f7271b):**
