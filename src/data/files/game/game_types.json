@@ -872,5 +872,32 @@
         ]
       }]
     }
+  ],
+  [
+    "campaign",
+    {
+      "name": "Campaign",
+      "description": "Internal: campaign squad building. Availability follows units you have unlocked.",
+      "customizable": true,
+      "archived": true,
+      "limits": {
+        "tiles": { "start":[0,0], "end":[10,4] },
+        "points": 10,
+        "units": {
+          "types": [
+            ["Cleric",         { "max":1,  "included":0 }],
+            ["Knight",         { "max":3,  "included":1 }],
+            ["Pyromancer",     { "max":2,  "included":0 }],
+            ["Enchantress",    { "max":1,  "included":0 }],
+            ["Scout",          { "max":1,  "included":0 }],
+            ["Assassin",       { "max":1,  "included":0 }],
+            ["BarrierWard",    { "max":1,  "included":0 }],
+            ["DarkMagicWitch", { "max":1,  "included":0 }],
+            ["LightningWard",  { "max":1,  "included":0 }]
+          ]
+        }
+      },
+      "sets": [{ "name":"Default", "units":[{ "assignment":[5,2], "type":"Knight" }] }]
+    }
   ]
 ]
