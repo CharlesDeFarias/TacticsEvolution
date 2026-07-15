@@ -5,6 +5,7 @@ import unitContent from '../src/tactics/unitContent.js';
 
 const GRAY_ARCHETYPES = [
   'Knight', 'Scout', 'Cleric', 'Pyromancer', 'Enchantress', 'Assassin', 'DarkMagicWitch',
+  'BarrierWard', 'LightningWard',
 ];
 
 test('every gray archetype has complete content', () => {

@@ -111,3 +111,35 @@ unitContent.set('DarkMagicWitch', {
     'Softest thing on the field. Any pressure sends her running.',
   ],
 });
+
+unitContent.set('BarrierWard', {
+  archetype: 'The bubble',
+  lore: 'A nervous little ward with one job: make somebody else harder to murder.',
+  mechanics: 'Cannot move. Focuses a barrier on one unit up to 6 tiles away, including itself. The barrier stops melee, magic, ground hits, and healing, but not status effects. If the ward acts, or the protected unit does anything except turn, the bubble drops.',
+  tips: [
+    'Put the bubble on the unit everyone wants dead, then let that unit face tank like rent is due.',
+    'Turning is safe. Moving or attacking with the protected unit pops the trick.',
+    'Barriering itself is legal when the ward is about to become the problem.',
+  ],
+  counters: [
+    'Hit the ward. While it is focusing, its perfect block is off the clock.',
+    'Use effects like paralyze or poison. Barriers do not stop status nonsense.',
+    'Bait the protected unit into moving or attacking, then punish the exposed part.',
+  ],
+});
+
+unitContent.set('LightningWard', {
+  archetype: 'The zap tower',
+  lore: 'A lightning rod with opinions and no legs.',
+  mechanics: 'Cannot move. Fires 30 magic damage up to 3 tiles away. It is annoyingly sturdy: 56 HP, 18 armor, and 100% block from every side against melee. If it is channeling, it cannot fire.',
+  tips: [
+    'Use it like a turret. Put threats inside range before the fight gets cute.',
+    'Magic ignores normal blocking, so lightning is for things hiding behind shields.',
+    'Its recovery is 4 after firing, so do not spend the shot on nonsense.',
+  ],
+  counters: [
+    'Outrange it or make it waste the shot. It has no legs and a long cooldown.',
+    'Use magic. Perfect melee block does not stop spells.',
+    'Catch it while channeling and it has no attack tiles.',
+  ],
+});
