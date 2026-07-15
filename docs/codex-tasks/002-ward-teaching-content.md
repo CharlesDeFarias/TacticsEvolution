@@ -1,7 +1,7 @@
 # 002 — Ward teaching content (BarrierWard + LightningWard)
 
-**Status:** Open (mechanics/tips/counters derive from engine code — no design dependency;
-lore stays a one-line placeholder as with all units)
+**Status:** Done (needs review)
+**Result:** Added BarrierWard and LightningWard teaching content with unit-content completeness coverage.
 **Branch:** `codex/ward-teaching-content`
 **Verifiable without a browser:** yes
 
