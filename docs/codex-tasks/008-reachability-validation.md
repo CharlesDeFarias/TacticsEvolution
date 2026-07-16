@@ -1,6 +1,6 @@
 # 008 — Mission reachability validation in indexCampaign (TDD)
 
-**Status:** Open
+**Status:** Done (needs review) - Added fixed-point campaign reachability validation with cycle and chain coverage.
 **Branch:** `codex/reachability-validation`
 **Verifiable without a browser:** yes
 

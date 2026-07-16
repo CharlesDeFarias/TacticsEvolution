@@ -22,6 +22,25 @@ export function indexCampaign(missions) {
     for (const reqId of mission.requires ?? [])
       if (!byId.has(reqId))
         throw err(500, `Campaign: mission '${mission.id}' requires unknown mission '${reqId}'`);
+
+  const reachable = new Set();
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const mission of byId.values()) {
+      if (reachable.has(mission.id))
+        continue;
+      const requires = mission.requires ?? [];
+      if (requires.length === 0 || requires.some(id => reachable.has(id))) {
+        reachable.add(mission.id);
+        changed = true;
+      }
+    }
+  }
+  for (const mission of byId.values())
+    if (!reachable.has(mission.id))
+      throw err(500, `Campaign: mission '${mission.id}' is unreachable`);
+
   return byId;
 }
 

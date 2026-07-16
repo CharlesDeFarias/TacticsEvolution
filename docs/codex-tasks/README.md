@@ -27,7 +27,7 @@ can only be judged by running the game in a browser. Those stay with Charles + C
 | 005 | Teaching content: the remaining roster | Open |
 | 006 | Extract briefing/map helpers from campaign-app.js | ON HOLD (respec pending — campaign-app.js changed) |
 | 007 | Campaign progression regression test | Open |
-| 008 | Mission reachability validation in indexCampaign | Open |
+| 008 | Mission reachability validation in indexCampaign | Done (needs review) |
 | 009 | PlayerCampaign model tests | Open |
 | 010 | Visible offline error on campaign page | Done (merged) |
 | 011 | Chaos entries + apply pending authored lore | Open (REQUIRES 005 merged) |

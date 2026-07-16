@@ -33,6 +33,35 @@ test('indexCampaign rejects unknown requires', () => {
   assert.throws(() => indexCampaign([ { ...missions[0], requires:['nope'] } ]), /unknown/i);
 });
 
+test('indexCampaign rejects self-requiring missions as unreachable', () => {
+  assert.throws(() => indexCampaign([ { ...missions[0], id:'itself', requires:['itself'] } ]), /unreachable/i);
+});
+
+test('indexCampaign rejects mutual require cycles as unreachable', () => {
+  assert.throws(() => indexCampaign([
+    { ...missions[0], id:'a', requires:['b'] },
+    { ...missions[1], id:'b', requires:['a'] },
+  ]), /unreachable/i);
+});
+
+test('indexCampaign rejects transitive unreachable missions', () => {
+  assert.throws(() => indexCampaign([
+    missions[0],
+    { ...missions[1], id:'a', requires:['b'] },
+    { ...missions[2], id:'b', requires:['a'] },
+    { ...missions[2], id:'c', requires:['a', 'b'] },
+  ]), /unreachable/i);
+});
+
+test('indexCampaign accepts valid chains with any-of branches', () => {
+  assert.doesNotThrow(() => indexCampaign([
+    missions[0],
+    missions[1],
+    { ...missions[2], id:'branch', requires:['m1', 'm2'] },
+    { ...missions[2], id:'leaf', requires:['branch'] },
+  ]));
+});
+
 test('indexCampaign rejects non-standard win conditions', () => {
   assert.throws(() => indexCampaign([ { ...missions[0], winCondition:{type:'survive'} } ]), /win/i);
 });
