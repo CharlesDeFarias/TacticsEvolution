@@ -468,6 +468,12 @@ async function launchScrimmage(playerUnits, enemyUnits, difficulty) {
 }
 
 async function launchMission(playerUnits) {
+  // Campaign missions are never scrimmages. Reset explicitly rather than
+  // trusting that a page reload happened since the last scrimmage — the
+  // "Good practice" defeat text appearing on a mission win suggests a
+  // no-reload path exists between the two flows.
+  isScrimmage = false;
+
   try {
     validateLoadout(currentMission, playerUnits, campaign.units);
   } catch (error) {
@@ -515,19 +521,21 @@ async function launchMission(playerUnits) {
 
 async function onGameEnd(playerUnits) {
   // DEV DIAGNOSTIC (devMode only): capture exactly what the win-check sees.
+  // Embedded in the defeat popups (NOT window.alert — Chrome silently
+  // suppresses repeat alerts, which already ate two captures).
   // Remove once the Defeat-on-win bug is resolved.
+  let diag = '';
   if (campaign?.devMode) {
     const state = game.state;
     const lastAction = state.currentTurn?.actions?.last;
     const survivors = state.teams.map(t =>
       `${t.id}:${t.name ?? 'player'}=${t.units.filter(u => (u.mHealth ?? 0) > -u.health).length}`
     ).join(' ');
-    const diag =
+    diag =
       `DIAG end: winnerId=${JSON.stringify(state.winnerId)} expected=${PLAYER_TEAM_ID} ` +
       `lastAction=${lastAction?.type ?? 'none'} lastWinnerId=${JSON.stringify(lastAction?.winnerId)} ` +
       `notice=${JSON.stringify(game.notice)} survivors[${survivors}] scrim=${!!isScrimmage}`;
     console.error(diag);
-    window.alert(diag);
   }
 
   // Scrimmages never touch campaign progress: no completeCampaignMission
@@ -535,14 +543,15 @@ async function onGameEnd(playerUnits) {
   if (isScrimmage) {
     const won = game.state.winnerId === PLAYER_TEAM_ID;
     return void popup({
-      message: won ? 'Victory! (Scrimmages grant no rewards.)' : 'Defeat. Good practice.',
+      message: (won ? 'Victory! (Scrimmages grant no rewards.)' : 'Defeat. Good practice.')
+        + (diag ? `  [${diag}]` : ''),
       buttons: [ { label:'Back to map', onClick:backToMap } ],
     });
   }
 
   if (game.state.winnerId !== PLAYER_TEAM_ID)
     return void popup({
-      message: 'Defeat.',
+      message: 'Defeat.' + (diag ? `  [${diag}]` : ''),
       buttons: [ { label:'Back to map', onClick:backToMap } ],
     });
 
