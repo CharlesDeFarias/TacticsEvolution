@@ -12,6 +12,11 @@ const GOLD_UNITS = [
   'MudGolem', 'StoneGolem', 'FrostGolem', 'DragonTyrant',
 ];
 
+const REMAINING_ROSTER_UNITS = [
+  'PoisonWisp', 'Furgon', 'GolemAmbusher', 'Berserker', 'BeastRider',
+  'DragonspeakerMage', 'StormDragon',
+];
+
 const assertCompleteContent = unitTypes => {
   for (const type of unitTypes) {
     const content = unitContent.get(type);
@@ -34,6 +39,10 @@ test('every gray archetype has complete content', () => {
 
 test('every gold teaching unit has complete content', () => {
   assertCompleteContent(GOLD_UNITS);
+});
+
+test('every remaining roster unit has complete content', () => {
+  assertCompleteContent(REMAINING_ROSTER_UNITS);
 });
 
 test('every campaign unit type has content', async () => {

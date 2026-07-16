@@ -207,3 +207,115 @@ unitContent.set('DragonTyrant', {
     'It waits on turn one. Use that quiet moment before the barbecue starts.',
   ],
 });
+
+unitContent.set('PoisonWisp', {
+  archetype: 'The rot',
+  lore: "Placeholder lore for the rot: Charles will decide why this bad smell has ambition.",
+  mechanics: '30 HP, no armor, no block. Waits out its first turn, then teleports up to 6 tiles. Poison reaches straight-line tiles up to 2 away, deals 4 now, keeps ticking while the wisp focuses, and leaves targets at 1 HP instead of finishing them.',
+  tips: [
+    'Tag several units in the poison lanes, then make them waste turns walking it off.',
+    'Use the 6-tile teleport to appear where the cleanup crew did not budget for you.',
+    'It cannot finish the job alone. Bring something rude for the last hit.',
+  ],
+  counters: [
+    'Move a poisoned unit to break the poison. Yes, walking is medicine now.',
+    'The wisp has 30 HP and no defenses. Swat the cloud before the math gets smug.',
+    'Ground damage does nothing to it, so do not ask the floor for help.',
+  ],
+});
+
+unitContent.set('Furgon', {
+  archetype: 'The gardener',
+  lore: "Placeholder lore for the gardener: Charles will explain why the shrub budget is a moral issue.",
+  mechanics: '48 HP, 50 block, moves 3. Summons evergreen Shrubs on empty tiles around a target within 2. If an enemy kills a non-ward, non-shrub ally, Furgon enrages. If it is the only Furgon and is boxed in by four Shrubs, Entangle fills tiles beside movable enemies, then exhausts Furgon for 6.',
+  tips: [
+    'Turn lanes into shrub paperwork. The enemy wanted a fight, not a hedge maze.',
+    'Protect allies until a death enrages Furgon, then look for the four-shrub setup.',
+    'Entangle wants movable enemies. Wards and shrubs do not care about your gardening.',
+  ],
+  counters: [
+    'Kill or move around shrubs before the board becomes a small forest with opinions.',
+    'Do not feed it a real ally kill unless you are ready for Entangle nonsense.',
+    'An exhausted Furgon cannot block, so punish it after the big gardening moment.',
+  ],
+});
+
+unitContent.set('GolemAmbusher', {
+  archetype: 'The lob',
+  lore: "Placeholder lore for the lob: Charles will decide how a rock learned timing.",
+  mechanics: '60 HP, no armor, no block. Waits out its first turn, walks 2, and throws a 20 damage melee Boulder from 4 to 5 tiles away. Too close is awkward. Too far is also awkward. That is the joke.',
+  tips: [
+    'Keep the target in the 4 to 5 tile band and make them respect geometry.',
+    'Use the big health pool to hold space while Boulder does the long-distance punching.',
+    'It is slow, so plan the lane before the enemy relocates your whole business model.',
+  ],
+  counters: [
+    'Get inside 4 tiles and the ambusher has to reposition before it can throw.',
+    'No armor and no block means focused damage works once you catch it.',
+    'It loses the first turn, so use the quiet opening before rocks start having opinions.',
+  ],
+});
+
+unitContent.set('Berserker', {
+  archetype: 'The stun brick',
+  lore: "Placeholder lore for the avalanche: Charles will decide who taught this person brakes and failed.",
+  mechanics: '42 HP, no armor, 25 block. Moves 3 and hits adjacent enemies for 22. A successful hit adds 1 recovery to the target, so the victim gets a tiny calendar invite from pain.',
+  tips: [
+    'Punch units that are about to act. Delaying the right turn is better than decorating the wrong one.',
+    'Recovery is 1, so keep applying pressure if the Berserker survives the greeting.',
+    'Use it as a blunt answer to fragile units that thought distance was a personality.',
+  ],
+  counters: [
+    'Block the hit and the stun does not land. Shields finally get to feel important.',
+    'It has no armor and only 25 block, so magic and focus fire solve the tantrum.',
+    'Keep valuable units out of adjacency. The Berserker cannot ruin a turn it cannot reach.',
+  ],
+});
+
+unitContent.set('BeastRider', {
+  archetype: 'The lance',
+  lore: "Placeholder lore for the cavalry: Charles will decide why the mount agreed to this.",
+  mechanics: '38 HP, 15 armor, 45 block. Moves 4 and thrusts for 19 melee damage in a straight line up to 2 tiles away. The line hits occupied tiles, so allies in the lane are volunteering whether they meant to or not.',
+  tips: [
+    'Line up two enemies and make the lance earn its keep.',
+    'Move 4 lets it threaten weird angles. Use that before the enemy builds a parking lot.',
+    'Check the lane for friends. The mount is fast, not literate.',
+  ],
+  counters: [
+    'Do not stand in a neat line unless you enjoy being a tutorial.',
+    'Force it into bad angles where the second tile is empty or friendly.',
+    'It is tough but not huge. Magic and focused hits can take the saddle out from under it.',
+  ],
+});
+
+unitContent.set('DragonspeakerMage', {
+  archetype: 'The conductor',
+  lore: "Placeholder lore for the voice: Charles will decide why dragons take notes from this person.",
+  mechanics: '30 HP, no armor, 33 block. Waits out its first turn, then casts a 15 damage magic splash up to 3 tiles away. On teams with Dragon Tyrants, it shifts dragon power into allied Pyromancer-style mages, including itself.',
+  tips: [
+    'Bring dragons and mages if you want the power shuffle to matter.',
+    'Its blast is still a Pyromancer-style splash, so clumped targets are the snack.',
+    'Keep it behind the loud monsters. The conductor should not be the drum.',
+  ],
+  counters: [
+    'Kill the speaker and the dragon-mage math stops being clever.',
+    'Spread out against the splash. Group hugs are how wizards get promoted.',
+    'It has 30 HP and no armor. Reach it and the lecture ends.',
+  ],
+});
+
+unitContent.set('StormDragon', {
+  archetype: 'The tempest',
+  lore: "Placeholder lore for the tempest: Charles will decide why the weather has teeth.",
+  mechanics: '46 HP, 10 armor, 65 block. Waits out its first turn, then teleports up to 4 tiles. Its 24 damage magic attack is a straight line up to 3 tiles, hits the first unit in line of sight, and adds 1 recovery on a hit. When wounded, Recharge grounds it with 100 block from every side, prevents movement, then heals up to 24 when it is ready.',
+  tips: [
+    'Stun the unit whose next turn matters most. Weather with scheduling power is rude.',
+    'Recharge when wounded and protected. Grounded block is excellent, but it also parks the dragon.',
+    'With exactly one allied Lightning Ward in range, the dragon gets +6 power and the ward channels. Tiny storm paperwork, big zap.',
+  ],
+  counters: [
+    'Line of sight means a tank can eat the bolt for someone softer.',
+    'Force Recharge, then decide whether to break it or reposition around the parked dragon.',
+    'A Lightning Ward cannot hurt it unless the dragon is paralyzed, so bring a different answer.',
+  ],
+});

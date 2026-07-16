@@ -1,6 +1,6 @@
 # 005 — Teaching content: the remaining roster
 
-**Status:** Open
+**Status:** Done (needs review) - Added seven remaining roster guides with code-checked mechanics and test coverage.
 **Branch:** `codex/remaining-roster-teaching-content`
 **Verifiable without a browser:** yes
 
