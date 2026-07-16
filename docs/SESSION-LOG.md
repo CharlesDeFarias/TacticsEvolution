@@ -4,6 +4,22 @@ Newest first. Each entry: what was done, what's open, decisions pending for Char
 
 ---
 
+## 2026-07-15 — Defeat-on-win: m2 CONFIRMED FIXED, m3 still failing
+
+- **The Healer (c1-m2) now registers correctly** — instrumented replay: DIAG winnerId=1
+  expected=1 lastAction=endGame notice="You win!" → Victory popup → node green. The
+  earlier failures were most plausibly a STALE CACHED BUNDLE (pre-hard-reload) — no code
+  change between fail and pass runs alters winnerId semantics.
+- **Fire in the Ranks (c1-m3) STILL shows Defeat on a win** (same session as the m2
+  success). Awaiting the m3 DIAG line from Charles's next replay — if NO diag alert
+  appears before the Defeat popup, that absence is itself the finding.
+- **Design-communication note (Charles):** in c1-m3 he expected the "flame guy" and saw
+  the enemy Cleric instead — by design the PLAYER receives the Pyromancer (required unit,
+  back row) and the enemy is the clumped-knights target practice. Briefing should SAY
+  "you've been handed a Pyromancer." Add to the lore/design pass.
+- **UX gap (Charles): the in-battle surrender popup only offers restart** — needs a
+  "Back to map" option (campaign-app.js batch, with hotkeys + builder wiring).
+
 ## 2026-07-15 — Defeat-on-win bug hunt (ACTIVE) + fixes
 
 - **BUG (active, top priority): "Defeat." popup on genuine campaign WINS.** Charles won
