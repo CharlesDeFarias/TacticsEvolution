@@ -24,11 +24,11 @@ can only be judged by running the game in a browser. Those stay with Charles + C
 | 002 | Ward teaching content (BarrierWard + LightningWard) | Done (merged 28050b5) |
 | 003 | `campaign` game type + boot-validation regression test | Done (merged c22abf1) |
 | 004 | Teaching content: golems + DragonTyrant | Done (merged c22abf1) |
-| 005 | Teaching content: the remaining roster | Done (needs review) |
+| 005 | Teaching content: the remaining roster | Done (merged) |
 | 006 | Extract briefing/map helpers from campaign-app.js | ON HOLD (respec pending — campaign-app.js changed) |
-| 007 | Campaign progression regression test | Done (needs review) |
-| 008 | Mission reachability validation in indexCampaign | Open |
-| 009 | PlayerCampaign model tests | Open |
+| 007 | Campaign progression regression test | Done (merged) |
+| 008 | Mission reachability validation in indexCampaign | Done (merged) |
+| 009 | PlayerCampaign model tests | Done (merged) |
 | 010 | Visible offline error on campaign page | Done (merged) |
 | 011 | Chaos entries + apply pending authored lore | Open (REQUIRES 005 merged) |
 | 012 | package.json hygiene: engines + pretest | Done (merged) |
