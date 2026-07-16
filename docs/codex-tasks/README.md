@@ -24,7 +24,7 @@ can only be judged by running the game in a browser. Those stay with Charles + C
 | 002 | Ward teaching content (BarrierWard + LightningWard) | Done (merged 28050b5) |
 | 003 | `campaign` game type + boot-validation regression test | Done (merged c22abf1) |
 | 004 | Teaching content: golems + DragonTyrant | Done (merged c22abf1) |
-| 005 | Teaching content: the remaining roster | Open |
+| 005 | Teaching content: the remaining roster | Done (needs review) |
 | 006 | Extract briefing/map helpers from campaign-app.js | ON HOLD (respec pending — campaign-app.js changed) |
 | 007 | Campaign progression regression test | Open |
 | 008 | Mission reachability validation in indexCampaign | Open |
