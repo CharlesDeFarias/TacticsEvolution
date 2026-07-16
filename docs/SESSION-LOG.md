@@ -4,6 +4,29 @@ Newest first. Each entry: what was done, what's open, decisions pending for Char
 
 ---
 
+## 2026-07-15 — Defeat-on-win bug hunt (ACTIVE) + fixes
+
+- **BUG (active, top priority): "Defeat." popup on genuine campaign WINS.** Charles won
+  The Healer (c1-m2) and Fire in the Ranks (c1-m3) — both got the campaign-branch
+  "Defeat." popup, no completion request sent (server logs confirm only the Skirmish's
+  completion ever arrived). Basic Training + Skirmish registered correctly earlier. No ⓘ
+  clicks in the failing runs. So `game.state.winnerId !== 1` at onGameEnd for those
+  missions. Engine's own _endGame reads winnerId at the same moment (Game.js:1719), so
+  the value exists — question is what it IS. devMode diagnostic added to onGameEnd
+  (alert + console.error: winnerId, lastAction, notice, survivors) — awaiting Charles's
+  instrumented replay. Discriminator to capture: did the engine banner say "You win!"
+  while our popup said Defeat?
+- **FIXED: unmapped-button crash** — clicking the ⓘ unit-info button threw 'handler is
+  not a function' in the shared delegated click handler on all four offline pages
+  (confirmed via client error report in server logs). game-app.js had upstream's
+  `if (!handler) return;` guard; ours didn't. Guard added to all four (7f23382).
+- **FEATURE REQUEST (Charles, queued — Claude lane):** battle hotkeys — SPACE confirms
+  attack/movement; A cycles select mode (move → attack → turn → end turn) with SPACE
+  confirming. Design note: game-app.js already has a keydown handler pattern (~line 467)
+  to model on; offline pages have none.
+
+---
+
 ## 2026-07-11 (Codex rounds 1+2 merged)
 
 - **Codex tasks 001-004 all reviewed and merged to master** (28050b5, c22abf1; 28 tests
