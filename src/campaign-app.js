@@ -496,6 +496,22 @@ async function launchMission(playerUnits) {
 }
 
 async function onGameEnd(playerUnits) {
+  // DEV DIAGNOSTIC (devMode only): capture exactly what the win-check sees.
+  // Remove once the Defeat-on-win bug is resolved.
+  if (campaign?.devMode) {
+    const state = game.state;
+    const lastAction = state.currentTurn?.actions?.last;
+    const survivors = state.teams.map(t =>
+      `${t.id}:${t.name ?? 'player'}=${t.units.filter(u => (u.mHealth ?? 0) > -u.health).length}`
+    ).join(' ');
+    const diag =
+      `DIAG end: winnerId=${JSON.stringify(state.winnerId)} expected=${PLAYER_TEAM_ID} ` +
+      `lastAction=${lastAction?.type ?? 'none'} lastWinnerId=${JSON.stringify(lastAction?.winnerId)} ` +
+      `notice=${JSON.stringify(game.notice)} survivors[${survivors}] scrim=${!!isScrimmage}`;
+    console.error(diag);
+    window.alert(diag);
+  }
+
   // Scrimmages never touch campaign progress: no completeCampaignMission
   // call on this path, ever. Branch out before any completion logic below.
   if (isScrimmage) {
