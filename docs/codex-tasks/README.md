@@ -26,7 +26,7 @@ can only be judged by running the game in a browser. Those stay with Charles + C
 | 004 | Teaching content: golems + DragonTyrant | Done (merged c22abf1) |
 | 005 | Teaching content: the remaining roster | Open |
 | 006 | Extract briefing/map helpers from campaign-app.js | ON HOLD (respec pending — campaign-app.js changed) |
-| 007 | Campaign progression regression test | Open |
+| 007 | Campaign progression regression test | Done (needs review) |
 | 008 | Mission reachability validation in indexCampaign | Open |
 | 009 | PlayerCampaign model tests | Open |
 | 010 | Visible offline error on campaign page | Done (merged) |
