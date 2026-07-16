@@ -170,7 +170,14 @@ async function init() {
     });
 
   const authClient = Tactics.authClient;
-  await authClient.whenReady;
+  const CONNECT_TIMEOUT_MS = 8000;
+  const connected = await Promise.race([
+    authClient.whenReady.then(() => true),
+    new Promise(resolve => setTimeout(() => resolve(false), CONNECT_TIMEOUT_MS)),
+  ]);
+  if (!connected)
+    return void renderConnectionError();
+
   await authClient.requireAuth();
 
   try {
@@ -181,6 +188,18 @@ async function init() {
   renderMap();
   bindBriefing();
   bindScrimmage();
+}
+
+function renderConnectionError() {
+  const $error = $('<div>')
+    .addClass('connection-error')
+    .append($('<p>').text("Can't reach the game server. It may be offline (is Docker running?)."))
+    .append($('<button>')
+      .attr('type', 'button')
+      .text('Retry')
+      .on('click', () => location.reload()));
+
+  $('#campaign-map').empty().append($error);
 }
 
 $(window).on('resize', () => {
