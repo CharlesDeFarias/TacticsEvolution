@@ -56,6 +56,36 @@
     &.locked    { opacity: 0.4; cursor: default; }
     &.side      { border-style: dashed; }
   }
+
+  .connection-error {
+    margin-top: 24px;
+    border: 1px solid #b08d57;
+    border-radius: 8px;
+    padding: 16px;
+    color: #DED8D5;
+    background: rgba(18, 13, 8, 0.85);
+    text-align: center;
+
+    P {
+      margin: 0 0 12px 0;
+    }
+
+    BUTTON {
+      display: inline-block;
+      border-radius: 2px;
+      border: 1px solid #804a00;
+      padding: 0 12px;
+      color: #b08d57;
+      font-weight: bold;
+      text-align: center;
+      cursor: pointer;
+
+      &:hover {
+        border-color: #FFCC00;
+        color: #FFCC00;
+      }
+    }
+  }
 }
 
 #campaign-briefing {

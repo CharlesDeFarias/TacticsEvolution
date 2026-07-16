@@ -1,6 +1,6 @@
 # 010 — Visible "can't reach the game server" state on the campaign page
 
-**Status:** Open
+**Status:** Done (needs review) - Added an 8s campaign connection timeout with an inline retry error state.
 **Branch:** `codex/offline-visible-error`
 **Verifiable without a browser:** partially (syntax + logic reading; the visual is a
 Charles handoff — this failure mode has no automated harness)
