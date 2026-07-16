@@ -280,7 +280,14 @@ export default class SetBuilder extends Modal {
     return this.data.gameType;
   }
   set gameType(gameType) {
-    if (this.data.gameType?.id === gameType.id) return;
+    if (this.data.gameType?.id === gameType.id) {
+      // Same game type re-selected (e.g. two campaign builder flows in one
+      // page load): the effective grants may differ (per-mission extraGrants),
+      // so refresh the picker's availability source.
+      if (this._unitPicker && this.data.grants)
+        this._unitPicker.data.unitGrants = this._effectiveGrants();
+      return;
+    }
 
     this.root.classList.toggle('isCustomizable', gameType.isCustomizable);
     this._els.style.textContent = gameType.name;
@@ -294,7 +301,14 @@ export default class SetBuilder extends Modal {
 
     if (this._unitPicker)
       this._unitPicker.destroy();
-    this._unitPicker = new UnitPicker({ gameType, team:this._team });
+    this._unitPicker = new UnitPicker({
+      gameType,
+      team: this._team,
+      // Give the picker the same availability the save path uses (owned units
+      // plus mission extraGrants). Undefined before init loads grants, in
+      // which case the picker falls back to fetching owned units itself.
+      unitGrants: this.data.grants ? this._effectiveGrants() : undefined,
+    });
   }
 
   get set() {

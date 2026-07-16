@@ -64,10 +64,10 @@ var buttons = {
   },
   surrender: function () {
     let resetPopup = popup({
-      message: 'Are you sure you want to restart the mission?',
+      message: 'Restart the mission, or return to the campaign map?',
       buttons: [
         {
-          label: 'Yes',
+          label: 'Restart',
           onClick: () => {
             let momentPopup = popup({
               message: 'One moment...',
@@ -84,7 +84,11 @@ var buttons = {
           },
         },
         {
-          label: 'No',
+          label: 'Back to map',
+          onClick: () => backToMap(),
+        },
+        {
+          label: 'Keep playing',
         },
       ],
     });
@@ -327,20 +331,28 @@ function renderCharacterSection(type) {
 }
 
 /*
- * Opens the real squad builder for semi/free missions.  Required units (semi
- * mode only) are seeded onto the board so the player edits around them; free
- * missions start from an empty board.
+ * Opens the real squad builder for semi/free missions, seeded with the
+ * SUGGESTED team (mission-required hero + owned units, the same squad the
+ * Fight button quick-starts with) so the player edits from a sensible start.
+ * The builder's Reset button restores this suggestion.
+ *
+ * The 'campaign' game type keeps availability tied to units the player owns
+ * (included:0 + one boot-valid Knight); the mission's featured hero, which
+ * the player does not own yet, is threaded through as extraGrants so the
+ * picker and the save path both treat it as available.
  */
 async function buildSquad() {
   const loadout = currentMission.loadout;
-  const seedUnits = loadout.mode === 'semi' ? [ ...loadout.required ] : [];
+  const seedUnits = buildAutoLoadout(currentMission, campaign.units);
 
-  // NOTE: restricting this to only unlocked units is deferred — a dedicated
-  // 'campaign' game type with included:0 crashes boot-time set validation
-  // (no valid default set exists at zero grants). droplessGray for now.
+  const extraGrants = new Map();
+  for (const u of (loadout.required ?? []))
+    extraGrants.set(u.type, (extraGrants.get(u.type) ?? 0) + 1);
+
   const setBuilder = await Tactics.editSet({
-    gameType: 'droplessGray',
+    gameType: 'campaign',
     set: { units:seedUnits },
+    extraGrants,
   });
 
   /*
@@ -383,8 +395,14 @@ const SCRIM_SLOTS = 10;
  * checks) applies unchanged. Purely local — never touches campaign progress.
  */
 async function buildScrimmage() {
-  // Player squad: free pick from owned units (same rules as free missions).
-  const setBuilder = await Tactics.editSet({ gameType:'droplessGray', set:{ units:[] } });
+  // Player squad: free pick from owned units (same rules as free missions),
+  // seeded with a suggested full squad so the player edits from a start.
+  // No extraGrants: scrimmages only ever use units the player owns.
+  const suggested = buildAutoLoadout(
+    { loadout: { required: [], freeSlots: SCRIM_SLOTS } },
+    campaign.units,
+  );
+  const setBuilder = await Tactics.editSet({ gameType:'campaign', set:{ units:suggested } });
   if (setBuilder.isCancelled)
     return;   // user cancelled the builder - stay on the scrimmage panel
 

@@ -74,7 +74,11 @@ export default class UnitPicker extends Modal {
 
     this._els.rules.innerHTML = this.data.gameType.description;
 
-    this._unitGrantsPromise = Tactics.gameClient.getMyUnitList().then(units => this.data.unitGrants = units);
+    // Callers may provide unitGrants (e.g. the campaign merges mission-provided
+    // heroes into the player's owned units); otherwise fetch owned units.
+    this._unitGrantsPromise = this.data.unitGrants
+      ? Promise.resolve(this.data.unitGrants)
+      : Tactics.gameClient.getMyUnitList().then(units => this.data.unitGrants = units);
   }
 
   get team() {
