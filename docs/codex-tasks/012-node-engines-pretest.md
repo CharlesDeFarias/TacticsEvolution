@@ -1,6 +1,6 @@
 # 012 — package.json hygiene: engines + pretest compile
 
-**Status:** Open
+**Status:** Done (needs review) - Added Node >=22 engines metadata and pretest TypeScript compile.
 **Branch:** `codex/node-engines-pretest`
 **Verifiable without a browser:** yes
 

@@ -31,6 +31,6 @@ can only be judged by running the game in a browser. Those stay with Charles + C
 | 009 | PlayerCampaign model tests | Open |
 | 010 | Visible offline error on campaign page | Open (dispatched) |
 | 011 | Chaos entries + apply pending authored lore | Open (REQUIRES 005 merged) |
-| 012 | package.json hygiene: engines + pretest | Open |
+| 012 | package.json hygiene: engines + pretest | Done (needs review) |
 | 013 | Rewards-shape validation in indexCampaign | Open (REQUIRES 008 merged) |
 | 014 | Campaign map layout lint | Open |
