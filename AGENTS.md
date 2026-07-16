@@ -138,6 +138,13 @@ save/progress — never do it without explicit instruction.
 
 ## 6. Branch & commit convention (two agents, one repo)
 
+- **SEPARATE WORKING TREES — the iron rule.** Codex works ONLY in its own clone at
+  `C:\Users\charl\code\tactics-codex` (origin = the primary repo). NEVER in
+  `Desktop\claudecoding\tactics` — that tree belongs to Claude/Charles and the Docker
+  mount; switching its HEAD broke a whole session's commits once already. Codex flow:
+  `git pull origin master` → branch → work → `git push origin codex/<slug>`. Claude
+  reviews and merges those branches in the primary tree (and runs
+  `git branch --show-current` before every merge/commit — assume nothing).
 - **Do not commit directly to `master` for anything nontrivial.** Use a short-lived branch:
   `codex/<topic>` or `claude/<topic>`. Keep `master` buildable and test-green at all times.
 - **Small, focused commits.** One logical change each. Run `npm test` before every commit.
