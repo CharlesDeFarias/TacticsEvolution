@@ -4,6 +4,9 @@
   "description": "A tactical turn-based board game",
   "main": "src/tactics.js",
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "repository": {
     "type": "git",
     "url": "git@github.com:pongstylin/tactics.git"
@@ -14,6 +17,7 @@
     "compile": "tsc",
     "lint": "tslint",
     "build": "webpack --config webpack.config.cjs",
+    "pretest": "tsc",
     "test": "node --test test/*.test.js",
     "dist": "NODE_ENV=production webpack --config webpack.config.cjs",
     "clean": "rm -f src/data/ddb/shared-local-instance.db && rm -rf src/models/*.js && rm -f tsconfig.tsbuildinfo",
