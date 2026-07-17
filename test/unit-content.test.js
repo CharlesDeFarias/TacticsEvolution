@@ -17,6 +17,10 @@ const REMAINING_ROSTER_UNITS = [
   'DragonspeakerMage', 'StormDragon',
 ];
 
+const CHAOS_UNITS = [
+  'ChaosSeed', 'ChaosDragon',
+];
+
 const assertCompleteContent = unitTypes => {
   for (const type of unitTypes) {
     const content = unitContent.get(type);
@@ -43,6 +47,15 @@ test('every gold teaching unit has complete content', () => {
 
 test('every remaining roster unit has complete content', () => {
   assertCompleteContent(REMAINING_ROSTER_UNITS);
+});
+
+test('every chaos unit has complete content', () => {
+  assertCompleteContent(CHAOS_UNITS);
+});
+
+test('remaining roster units have authored lore', () => {
+  for (const type of REMAINING_ROSTER_UNITS)
+    assert.ok(unitContent.get(type).lore.length > 200, `${type}.lore still looks like placeholder text`);
 });
 
 test('every campaign unit type has content', async () => {

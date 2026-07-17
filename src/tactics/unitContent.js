@@ -210,7 +210,7 @@ unitContent.set('DragonTyrant', {
 
 unitContent.set('PoisonWisp', {
   archetype: 'The rot',
-  lore: "Placeholder lore for the rot: Charles will decide why this bad smell has ambition.",
+  lore: "The Poison Wisp does not want to win the fight, it wants to be there when you lose it slowly. A drifting smear of bad air, it settles its rot into whatever it touches and then waits, patient as an illness, while the number ticks down. Nothing personal in it. It is the part of every old realm that quietly composts the strong back into the soil. Kill it fast, because it has all the time in the world and you do not.",
   mechanics: '30 HP, no armor, no block. Waits out its first turn, then teleports up to 6 tiles. Poison reaches straight-line tiles up to 2 away, deals 4 now, keeps ticking while the wisp focuses, and leaves targets at 1 HP instead of finishing them.',
   tips: [
     'Tag several units in the poison lanes, then make them waste turns walking it off.',
@@ -226,7 +226,7 @@ unitContent.set('PoisonWisp', {
 
 unitContent.set('Furgon', {
   archetype: 'The gardener',
-  lore: "Placeholder lore for the gardener: Charles will explain why the shrub budget is a moral issue.",
+  lore: "Furgon answers violence with landscaping. It seeds the field with shrubs, living little obstacles and decoys, until the enemy is fighting the terrain as much as the team. Nobody respects it until they are three turns deep in a hedge maze that was an open field a moment ago. It comes from a slow, growing kind of realm, and it fights the way roots take a sidewalk: patiently, then all at once, and then you live there now.",
   mechanics: '48 HP, 50 block, moves 3. Summons evergreen Shrubs on empty tiles around a target within 2. If an enemy kills a non-ward, non-shrub ally, Furgon enrages. If it is the only Furgon and is boxed in by four Shrubs, Entangle fills tiles beside movable enemies, then exhausts Furgon for 6.',
   tips: [
     'Turn lanes into shrub paperwork. The enemy wanted a fight, not a hedge maze.',
@@ -241,8 +241,8 @@ unitContent.set('Furgon', {
 });
 
 unitContent.set('GolemAmbusher', {
-  archetype: 'The lob',
-  lore: "Placeholder lore for the lob: Charles will decide how a rock learned timing.",
+  archetype: 'The trapdoor',
+  lore: "The Ambusher is the golem line's practical joker, a lump of earth that learned the value of not being seen until it is far too late. It sits, it waits, it is scenery, and then it is on top of the exact unit you most needed kept safe. Its whole personality is the half-second where your plan was fine and then abruptly was not. Watch the empty tiles. That is the lesson it teaches, usually only once.",
   mechanics: '60 HP, no armor, no block. Waits out its first turn, walks 2, and throws a 20 damage melee Boulder from 4 to 5 tiles away. Too close is awkward. Too far is also awkward. That is the joke.',
   tips: [
     'Keep the target in the 4 to 5 tile band and make them respect geometry.',
@@ -257,8 +257,8 @@ unitContent.set('GolemAmbusher', {
 });
 
 unitContent.set('Berserker', {
-  archetype: 'The stun brick',
-  lore: "Placeholder lore for the avalanche: Charles will decide who taught this person brakes and failed.",
+  archetype: 'The avalanche',
+  lore: "The Berserker has one setting and it is forward. Pain does not slow it, it feeds it, and the nearer the Berserker gets to falling the harder it becomes to put down. It does not strategize, it commits, throwing its whole body at the problem until one of them stops moving. There is a grief somewhere under all that momentum, the kind that only goes quiet once it is spent. Get out of the way, or become the way.",
   mechanics: '42 HP, no armor, 25 block. Moves 3 and hits adjacent enemies for 22. A successful hit adds 1 recovery to the target, so the victim gets a tiny calendar invite from pain.',
   tips: [
     'Punch units that are about to act. Delaying the right turn is better than decorating the wrong one.',
@@ -273,8 +273,8 @@ unitContent.set('Berserker', {
 });
 
 unitContent.set('BeastRider', {
-  archetype: 'The lance',
-  lore: "Placeholder lore for the cavalry: Charles will decide why the mount agreed to this.",
+  archetype: 'The cavalry',
+  lore: "Two minds, one charge. The Beast Rider is a bond between a person and something large and loyal that should not, by any polite standard, let itself be ridden into a fight, and yet here they are. Fast, heavy, and hard to plan against, they hit where you were not looking and are gone before you square up. Hurt one and you have made an enemy of two, and they knew that when they signed up.",
   mechanics: '38 HP, 15 armor, 45 block. Moves 4 and thrusts for 19 melee damage in a straight line up to 2 tiles away. The line hits occupied tiles, so allies in the lane are volunteering whether they meant to or not.',
   tips: [
     'Line up two enemies and make the lance earn its keep.',
@@ -289,8 +289,8 @@ unitContent.set('BeastRider', {
 });
 
 unitContent.set('DragonspeakerMage', {
-  archetype: 'The conductor',
-  lore: "Placeholder lore for the voice: Charles will decide why dragons take notes from this person.",
+  archetype: 'The voice',
+  lore: "The Dragonspeaker does not fight so much as conduct. It stands back and lends its will to the monsters around it, making the dragons meaner and the whole field bend toward its plan. Alone it is not much. Surrounded by the right company it is the reason that company is terrifying. It comes from a realm that learned the oldest trick of power, which is to never be the strongest thing in the room, only the one the strongest things listen to.",
   mechanics: '30 HP, no armor, 33 block. Waits out its first turn, then casts a 15 damage magic splash up to 3 tiles away. On teams with Dragon Tyrants, it shifts dragon power into allied Pyromancer-style mages, including itself.',
   tips: [
     'Bring dragons and mages if you want the power shuffle to matter.',
@@ -306,7 +306,7 @@ unitContent.set('DragonspeakerMage', {
 
 unitContent.set('StormDragon', {
   archetype: 'The tempest',
-  lore: "Placeholder lore for the tempest: Charles will decide why the weather has teeth.",
+  lore: "Where the Tyrant is fire on a straight road, the Storm Dragon is the whole sky losing its temper. It arrives on weather it seems to be inventing as it goes, and being near it means being at the mercy of something with no interest in your plans. Older than it looks and stranger than it lets on, it belongs to the kind of ancient realm where the storm stopped waiting for clouds and started walking. Bring an umbrella, and a will.",
   mechanics: '46 HP, 10 armor, 65 block. Waits out its first turn, then teleports up to 4 tiles. Its 24 damage magic attack is a straight line up to 3 tiles, hits the first unit in line of sight, and adds 1 recovery on a hit. When wounded, Recharge grounds it with 100 block from every side, prevents movement, then heals up to 24 when it is ready.',
   tips: [
     'Stun the unit whose next turn matters most. Weather with scheduling power is rude.',
@@ -317,5 +317,37 @@ unitContent.set('StormDragon', {
     'Line of sight means a tank can eat the bolt for someone softer.',
     'Force Recharge, then decide whether to break it or reposition around the parked dragon.',
     'A Lightning Ward cannot hurt it unless the dragon is paralyzed, so bring a different answer.',
+  ],
+});
+
+unitContent.set('ChaosSeed', {
+  archetype: 'The bad idea',
+  lore: "It looks like almost nothing, a small wrong thing sitting quietly on the board, and that is the trap. The Chaos Seed is a beginning that should never have been planted, and every turn you spend not dealing with it is a turn it spends becoming the thing you cannot deal with. Leave it be and learn, the hard way, why the old realms have so many empty craters. It is patient. It is only ever the seed for a moment.",
+  mechanics: '6 HP, 95 armor, 50 block, no movement. If a hit is blocked, it heals a wounded unit of its color. If it is cracked but not finished, it blasts a random unit on the attacker side. If lethal damage lands, it hatches into a Chaos Dragon and the attacker dies.',
+  tips: [
+    'Do not poke it with weak damage unless you wanted a lesson with teeth.',
+    'Use a clean finisher. Leaving it cracked gives it time to be everyone else\'s problem.',
+    'If you must break the shell, make sure the attacker is expendable. The job description is brief.',
+  ],
+  counters: [
+    'Blocked hits can heal its side. Do not feed the egg free medical drama.',
+    '95 armor means small hits are mostly theater. Bring real damage.',
+    'Plan for the hatch. Killing the seed is only the part where the bigger problem clocks in.',
+  ],
+});
+
+unitContent.set('ChaosDragon', {
+  archetype: 'The reset',
+  lore: "This is what the seed wanted to be. The Chaos Dragon is less a monster than an event, the moment a realm's luck finally runs out arriving early and wearing wings. It does not fight to win, it fights to end, and everything in front of it is paperwork on the way to a clean slate. In the oldest realms they do not have a word for it so much as a silence. If it is on the board, the fight was never really about winning.",
+  mechanics: '38 HP, 30 armor, 50 block. Teleports up to 4 tiles and fires 28 magic damage in a straight line up to 3, hitting the first body it sees. When wounded, it can regenerate 28 HP. Allied attackers make it phase away from that team.',
+  tips: [
+    'Respect the lane. The first body in sight gets volunteered for lightning paperwork.',
+    'Wound it only when you can keep pressure on. Otherwise Regenerate refunds your progress.',
+    'Force bad teleports and awkward angles. Even disasters have geometry.',
+  ],
+  counters: [
+    'Screen fragile units with something that can survive the bolt.',
+    'Its shot stops at the first body in line, so pick that body on purpose.',
+    'Finish damage matters. A wounded dragon with time is a refund policy with wings.',
   ],
 });
