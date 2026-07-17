@@ -51,6 +51,40 @@ new locked decisions; do not rewrite history.
   (he flags em-dashes as an AI tell). The current `unitContent.js` guides are written to
   this. Lore fields remain placeholders — Charles will author the real lore later.
 
+## Locked 2026-07-17 (Fable deep re-plan interview)
+- **Story frame:** the campaign is a common person, incapable of fighting, assembling a
+  strike force to liberate the kingdom; progression = crew-building toward one final
+  boss. Multiplayer lore = rival crews. Notes live in `docs/lore-brainstorm.md`; the
+  full world bible is deliberately deferred.
+- **Chapter 2 introduces objective missions** using the engine's existing
+  `endGameCondition` types (`dead` = protect/assassinate, `placement` = seize).
+  Survive-N-turns gets introduced lightly (one mission; needs a turn-counter hook) but
+  not leaned into yet.
+- **Bot personalities are their own later milestone (M5)**, designed doc-first.
+  Additional difficulty lever approved: enemy "summons" = modified unit variants that
+  give the AI an edge that stays fun (pilot as plain mission data in ch2; real system
+  in M5).
+- **Assets:** mirror the upstream CDN locally now for dev resilience (NEVER committed or
+  redistributed; see legal-notes.md), host the mirror on Charles's own server at the
+  public milestone. Replacement path: free placeholder packs + AI-generated art first;
+  paid assets only if the project later earns it.
+- **Public gate = a hosted, online-ready build Charles can receive players on.** Asset
+  replacement and server-authoritative wins are inside that milestone.
+- **Client-trusted campaign wins are accepted until multiplayer work begins**
+  (`completeCampaignMission` grants on the client's word). Tripwire: this MUST close in
+  M6 before hosting real players.
+- **Unlocked-only builder = approach (b):** the campaign game type keeps one
+  always-valid default set (so boot-time set validation never crashes) and the
+  builder filters its unit list to owned+granted units at open time.
+- **Scrimmage:** unlocked-only units, 20-point army budget (its own archived game type;
+  the campaign type's 10-point budget stays for missions).
+- **Farming and replay incentives are ignored for now** (side-mission farm included);
+  they return as a later milestone with stars/modifiers.
+- **Heavy refactor of campaign-app.js happens BEFORE chapter 2 work** (M1). No features
+  ride along with the refactor.
+- **Dev service-worker bypass on localhost** approved, to end the stale-bundle
+  hard-reload dance.
+
 ## Environment (this machine)
 - **Webpack watch does NOT fire on the Windows bind mount** — every client change needs
   `docker compose restart app` (~50s compile; wait for `compiled successfully` +
