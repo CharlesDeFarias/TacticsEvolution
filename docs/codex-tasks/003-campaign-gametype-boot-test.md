@@ -1,6 +1,6 @@
 # 003 — `campaign` game type + boot-validation regression test
 
-**Status:** Done (needs review)
+**Status:** Done (merged)
 **Result:** Added boot-time game-type set validation coverage and an archived `campaign` type; `archived:true` hides list/index surfaces but remains loadable by id.
 **Branch:** `codex/campaign-gametype-boot-test`
 **Verifiable without a browser:** yes (the new test IS the verification)

@@ -17,9 +17,9 @@ guide; `CLAUDE.md` points here.
   watch is **broken on this Windows bind mount** — the browser serves a **stale bundle**
   until a human runs `docker compose restart app` (~50s) and hard-reloads. A running app
   you didn't just rebuild is lying to you.
-- **The test suite is the only automated gate. Keep it green.** `npm test` must pass
-  (currently 21 tests). There is no CI and `npm run lint` uses deprecated tslint — do not
-  rely on it.
+- **The test suite is the only automated gate. Keep it green.** The full `npm test`
+  suite must stay green (count only ever grows). There is no CI and `npm run lint` uses
+  deprecated tslint — do not rely on it.
 - **This is a large upstream fork.** Most of `src/` is the original Tactics Arena Online
   engine. Match existing patterns; do not restructure, reformat, or "modernize" engine
   code. Additive, surgical changes only.
@@ -55,7 +55,7 @@ click, what "correct" looks like). Never silently assume a runtime change works.
 Run from repo root. These need Node ≥22 (host), no Docker:
 
 ```bash
-npm test              # node:test — the 21-test gate. Fast. Run this constantly.
+npm test              # node:test — the full suite gate. Fast. Run this constantly.
 npx tsc               # typecheck + compile src/models/*.ts -> .js (gitignored output)
 node --check <file>   # syntax check a single JS file before committing
 ```
@@ -163,14 +163,6 @@ save/progress — never do it without explicit instruction.
 - `docs/superpowers/specs/` and `docs/superpowers/plans/` — the campaign design specs and
   task-by-task implementation plans (how the current code came to be).
 
-**Open work (as of 2026-07-11), priority order:**
-1. **Redo the "unlocked-only squad builder."** Goal: the campaign squad builder should
-   offer only heroes the player has unlocked (today it shows all gray units). Blocked
-   before by the `included:0` boot crash (§5). Sidestep it — e.g. give a `campaign` game
-   type a valid throwaway default set while keeping `included:0` for the picker, or filter
-   availability in `UnitPicker` without the game-type trick. The dormant `extraGrants`
-   plumbing (`core.js` `editSet` + `SetBuilder`) is ready to thread the mission's featured
-   (unowned) unit through as saveable. Server already enforces the real rule.
-2. **Per-mission starting roster from only-unlocked heroes** (pairs with #1).
-3. **Deferred battle bug:** occasional stuck turns (can't move/attack, everything freezes)
-   and enemy turns that seem to skip. Needs a reproduction (unit + action + whose turn).
+**Open work:**
+- Milestone ladder: `docs/PLAN.md`.
+- Active defects: `docs/known-bugs.md`.

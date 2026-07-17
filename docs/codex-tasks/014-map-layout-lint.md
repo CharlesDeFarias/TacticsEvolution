@@ -1,6 +1,6 @@
 # 014 — Campaign map layout lint (data test)
 
-**Status:** Done (needs review) - Added map bounds and overlap coverage for campaign mission nodes.
+**Status:** Done (merged)
 **Branch:** `codex/map-layout-lint`
 **Verifiable without a browser:** yes
 

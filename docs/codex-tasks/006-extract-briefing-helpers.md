@@ -1,6 +1,6 @@
 # 006 — Extract briefing/map helpers from campaign-app.js
 
-**Status:** Open
+**Status:** ON HOLD (respec pending after the M1 refactor; see docs/PLAN.md)
 **Branch:** `codex/extract-briefing-helpers`
 **Verifiable without a browser:** yes (pure extraction + tests; rewire is mechanical)
 
