@@ -1,6 +1,6 @@
 # 015 — Docs truth sweep (mechanical, docs-only)
 
-**Status:** Open
+**Status:** Done (needs review) - Synced stale docs, task statuses, and the superseded mission-id note.
 **Branch:** `codex/docs-truth-sweep`
 **Verifiable without a browser:** yes (docs only; `npm test` must stay untouched-green)
 

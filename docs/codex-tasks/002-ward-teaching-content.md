@@ -1,6 +1,6 @@
 # 002 — Ward teaching content (BarrierWard + LightningWard)
 
-**Status:** Done (needs review)
+**Status:** Done (merged)
 **Result:** Added BarrierWard and LightningWard teaching content with unit-content completeness coverage.
 **Branch:** `codex/ward-teaching-content`
 **Verifiable without a browser:** yes

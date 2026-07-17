@@ -3,6 +3,7 @@
 **Date:** 2026-07-09
 **Status:** Approved by Charles (design discussion in Claude session)
 **Repo:** pongstylin/tactics fork (local), `Desktop/claudecoding/tactics`
+NOTE: mission ids in this spec are superseded; shipped scheme is `c1-m*` (see the 2026-07-10 tutorial-arc spec).
 
 ## Vision
 

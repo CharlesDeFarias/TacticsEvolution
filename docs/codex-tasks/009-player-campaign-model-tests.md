@@ -1,6 +1,6 @@
 # 009 — PlayerCampaign model tests
 
-**Status:** Done (needs review) - Added PlayerCampaign create, recordClear, dirty-state, and serializer round-trip tests.
+**Status:** Done (merged)
 **Branch:** `codex/player-campaign-model-tests`
 **Verifiable without a browser:** yes
 

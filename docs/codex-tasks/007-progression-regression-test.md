@@ -1,6 +1,6 @@
 # 007 — Campaign progression regression test
 
-**Status:** Done (needs review) - Added full-campaign reachability and playable-loadout regression coverage.
+**Status:** Done (merged)
 **Branch:** `codex/progression-regression-test`
 **Verifiable without a browser:** yes (the test IS the deliverable)
 
