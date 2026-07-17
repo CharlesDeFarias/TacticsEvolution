@@ -35,4 +35,4 @@ can only be judged by running the game in a browser. Those stay with Charles + C
 | 013 | Rewards-shape validation in indexCampaign | Open (REQUIRES 008 merged) |
 | 014 | Campaign map layout lint | Done (merged) |
 | 015 | Docs truth sweep | Open |
-| 016 | Asset mirror script | Open |
+| 016 | Asset mirror script | Done (needs review) |

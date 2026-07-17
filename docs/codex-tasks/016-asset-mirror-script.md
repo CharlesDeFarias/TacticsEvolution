@@ -1,6 +1,6 @@
 # 016 — Asset mirror script (write the tool; Claude runs it)
 
-**Status:** Open
+**Status:** Done (needs review) - Added the mirror script, pure asset-plan tests, and ignored local mirror output.
 **Branch:** `codex/asset-mirror-script`
 **Verifiable without a browser:** yes (planning logic unit-tested; network execution is
 Claude's lane, NOT part of this task)
