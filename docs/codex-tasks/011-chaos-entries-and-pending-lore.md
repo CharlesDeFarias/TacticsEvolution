@@ -1,6 +1,6 @@
 # 011 — Chaos teaching entries + apply pending authored lore
 
-**Status:** Open
+**Status:** Done (needs review) - Applied authored Group-B lore and added Chaos boss guides with coverage.
 **Branch:** `codex/chaos-entries-and-pending-lore`
 **Verifiable without a browser:** yes
 **PREREQUISITE:** task 005 must already be merged to master. GUARD: if
