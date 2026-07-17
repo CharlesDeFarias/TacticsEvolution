@@ -7,6 +7,25 @@ const err = (code, message) => Object.assign(new Error(message), { code });
 
 const MODES = new Set([ 'scripted', 'semi', 'free' ]);
 
+const validateRewardGrant = (mission, rewardType, grant) => {
+  if (!grant || typeof grant.unit !== 'string' || !Number.isInteger(grant.count) || grant.count < 1)
+    throw err(500, `Campaign: mission '${mission.id}' has invalid ${rewardType} rewards`);
+};
+
+const validateRewards = mission => {
+  const rewards = mission.rewards;
+  if (!rewards || typeof rewards !== 'object' || Array.isArray(rewards))
+    throw err(500, `Campaign: mission '${mission.id}' has invalid rewards`);
+  if (!Array.isArray(rewards.firstClear))
+    throw err(500, `Campaign: mission '${mission.id}' has invalid firstClear rewards`);
+  if (rewards.repeat !== undefined && !Array.isArray(rewards.repeat))
+    throw err(500, `Campaign: mission '${mission.id}' has invalid repeat rewards`);
+
+  for (const rewardType of [ 'firstClear', 'repeat' ])
+    for (const grant of rewards[rewardType] ?? [])
+      validateRewardGrant(mission, rewardType, grant);
+};
+
 export function indexCampaign(missions) {
   const byId = new Map();
   for (const mission of missions) {
@@ -16,6 +35,7 @@ export function indexCampaign(missions) {
       throw err(500, `Campaign: mission '${mission.id}' has invalid loadout mode`);
     if ((mission.winCondition?.type ?? 'standard') !== 'standard')
       throw err(500, `Campaign: mission '${mission.id}' has unsupported win condition`);
+    validateRewards(mission);
     byId.set(mission.id, mission);
   }
   for (const mission of byId.values())
