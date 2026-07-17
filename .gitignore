@@ -9,6 +9,8 @@ static/sprites/
 static/*.min.js
 static/sw.js
 !static/jquery*
+# mirrored TAO assets: copyrighted, never commit (docs/legal-notes.md)
+assets-mirror/
 src/models/*.js
 src/utils/Cache.js
 src/utils/emitter.js
