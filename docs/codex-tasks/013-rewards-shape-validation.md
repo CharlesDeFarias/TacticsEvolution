@@ -1,6 +1,6 @@
 # 013 — Rewards-shape validation in indexCampaign (TDD)
 
-**Status:** Open
+**Status:** Done (needs review) - Added fail-fast reward shape validation with TDD coverage.
 **Branch:** `codex/rewards-shape-validation`
 **Verifiable without a browser:** yes
 **PREREQUISITE:** task 008 (reachability validation) merged — this extends the same

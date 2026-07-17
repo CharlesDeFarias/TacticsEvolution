@@ -66,6 +66,38 @@ test('indexCampaign rejects non-standard win conditions', () => {
   assert.throws(() => indexCampaign([ { ...missions[0], winCondition:{type:'survive'} } ]), /win/i);
 });
 
+test('indexCampaign rejects missing rewards data', () => {
+  assert.throws(() => indexCampaign([ { ...missions[0], rewards:undefined } ]), /rewards/i);
+});
+
+test('indexCampaign rejects missing or non-array firstClear rewards', () => {
+  assert.throws(() => indexCampaign([ { ...missions[0], rewards:{} } ]), /rewards/i);
+  assert.throws(() => indexCampaign([
+    { ...missions[0], rewards:{ firstClear:{ unit:'Knight', count:1 } } },
+  ]), /rewards/i);
+});
+
+test('indexCampaign rejects malformed reward grants', () => {
+  assert.throws(() => indexCampaign([
+    { ...missions[0], rewards:{ firstClear:[ { count:1 } ] } },
+  ]), /rewards/i);
+  assert.throws(() => indexCampaign([
+    { ...missions[0], rewards:{ firstClear:[ { unit:'Knight', count:0 } ] } },
+  ]), /rewards/i);
+  assert.throws(() => indexCampaign([
+    { ...missions[0], rewards:{ firstClear:[], repeat:{ unit:'Knight', count:1 } } },
+  ]), /rewards/i);
+  assert.throws(() => indexCampaign([
+    { ...missions[0], rewards:{ firstClear:[], repeat:[ { unit:'Knight', count:1.5 } ] } },
+  ]), /rewards/i);
+});
+
+test('indexCampaign allows repeat rewards to be omitted', () => {
+  assert.doesNotThrow(() => indexCampaign([
+    { ...missions[0], rewards:{ firstClear:[ { unit:'Knight', count:1 } ] } },
+  ]));
+});
+
 test('availability: no prereqs = available; any-of requires', () => {
   const map = indexCampaign(missions);
   assert.deepEqual([...availableMissionIds(map, new Set())], ['m1']);
