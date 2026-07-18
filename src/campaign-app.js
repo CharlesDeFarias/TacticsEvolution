@@ -509,6 +509,8 @@ async function launchScrimmage(playerUnits, enemyUnits, difficulty) {
   await loadResources(unitTypes);
 
   game = await Tactics.createLocalGame({
+    // Same fixed-sides rule as launchMission; see the comment there.
+    randomFirstTurn: false,
     teams: [
       {
         name: 'Sparring partner',
@@ -560,6 +562,10 @@ async function launchMission(playerUnits) {
   await loadResources(unitTypes);
 
   game = await Tactics.createLocalGame({
+    // randomFirstTurn ROTATES the team array (GameState.js), swapping sides in
+    // half of all launches. Mission data and PLAYER_TEAM_ID assume fixed sides:
+    // enemy is team 0 (moves first), player is team 1. Never randomize this.
+    randomFirstTurn: false,
     teams: [
       {
         name: currentMission.enemy.name,

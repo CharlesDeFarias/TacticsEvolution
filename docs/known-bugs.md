@@ -53,9 +53,19 @@
   hang typically arrives within 20 turns. Tactics.game is set after the "Click here
   to play!" gate click.
 
-## Fire in the Ranks shows "Defeat. Good practice." on a win
-- **Status:** open; "Good practice" wording = the SCRIMMAGE branch of onGameEnd, so
-  isScrimmage leaked or winnerId mismatched. `launchMission` now resets `isScrimmage`;
-  awaiting the popup-embedded `[DIAG ...]` line from the next replay to confirm.
-- **Update 2026-07-16:** campaign progress itself is saving correctly now (clears
-  register, unlocks grant). The bug is the popup verdict, not persistence.
+## Fire in the Ranks shows "Defeat. Good practice." on a win = ROOT CAUSE FOUND
+- **Status:** FIX SHIPPED 2026-07-17 (pending Charles's play confirm). Root cause:
+  `randomFirstTurn` defaults TRUE and ROTATES the team array at game start
+  (GameState.js:367), so HALF of all campaign launches swap which side is team 0 vs
+  team 1. Mission data and `PLAYER_TEAM_ID = 1` assume fixed sides. In swapped
+  launches a real win carries the "wrong" winnerId, so onGameEnd shows Defeat. In the
+  worst variant (observed live 2026-07-17) the bot flag effectively drives the
+  player's squad and the human holds the enemy squad nobody controls, which reads as
+  a silent stall.
+- **Fix:** `randomFirstTurn: false` at both `createLocalGame` sites (launchMission +
+  launchScrimmage). Enemy is always team 0 and moves first; player is always team 1.
+- **Explains:** intermittent Defeat-on-win (m2 once, m3 twice), why replays sometimes
+  "just worked" (coin flip), and residual "enemy never acts" stalls after the aAll
+  bot fix.
+- **History (superseded theories):** scrimmage-branch isScrimmage leak; stale bundle.
+  The DIAG popup instrumentation can come out once Charles confirms a clean win.
