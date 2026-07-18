@@ -1,20 +1,46 @@
 # Known bugs (open, with repro notes)
 
-## Stuck turn / frozen board after passing turns
-- **Status:** open, deferred until repro is reliable. Claude's lane (engine/turn logic).
-- **Repro (2026-07-16, Charles):** Mission c1-m4 "Hold still" (Enchantress). Passed/skipped
-  own turn multiple times in a row to lure the enemy closer. At some point the banner said
-  something like "go to champion", after which no moves or attacks were possible and the
-  enemy never progressed. Full freeze, no recovery.
-- **Related earlier report:** enemy turns sometimes seem to skip for no reason.
-- **Notes:** NOT caused by Codex working in parallel — Codex edits a separate clone
-  (`code\tactics-codex`) and webpack watch is dead on the bind mount, so the running
-  container's bundle only changes on `docker compose restart app`. Whatever froze was
-  already in the running build.
-- **Investigation leads:** repeated endTurn actions and bot turn scheduling; what notice
-  renders "champion" text (search notice strings); whether the freeze is client-side
-  (render lock) or server-side (state machine) — next occurrence, capture
-  `game.state.currentTurnId`, `game.state.actions`, and any console errors before reload.
+## Stuck turn / frozen board = SILENT BOT DEATH (root cause zone found 2026-07-17)
+- **Status:** DIAGNOSED via live browser repro (3 reproductions, Fable session
+  2026-07-17). Claude's lane. Fix design below; exact crashing line still to be
+  captured with instrumentation.
+- **What the player sees:** banner "Go The champion!" (the enemy-turn notice
+  `Go ${teamMoniker}!`, Game.js:1640, on the trophy card whose hardcoded name is
+  "Champion", Board.js:1169) + own units clickable but actions rejected = it is
+  the BOT's turn forever.
+- **Established by repro (c1-m4, normal difficulty, player = lone passive Enchantress):**
+  1. The battle runs in a web worker (`LocalTransport._worker`); the authoritative
+     GameState AND the bot live there. `Tactics.game.state` is a transport facade.
+  2. The bot's decision chain dies with a swallowed exception BEFORE submitting any
+     action (`getTurnData(turn).actions` = [] for the hung turn). The worker itself
+     stays healthy (round-trip requests still answer). No error surfaces = freeze.
+     When the error DOES surface it reads `Uncaught Error: Action is not allowed`
+     (GameState.js:653, `unit.validateAction` returned null).
+  3. Timing is rand-dependent: hung at turn 16, turn 20, and turn 2 across three runs.
+     Working theory: `normal` difficulty's 30% suboptimal pick selects a candidate
+     action from the bot's ladder that fails validation/computation (hard = index 0
+     would be safe), so the bug fires randomly on normal missions.
+  4. In pre-hang turns the bot repeatedly chose to pass with all four units on their
+     spawn tiles (vs a lone distant enemy) — the candidate scoring may be degenerate
+     on this comp (Assassin + 2 Knight + Cleric, all unwounded).
+  5. **Unstick confirmed:** a main-thread `state.submitAction({type:'endTurn', forced:true})`
+     is ACCEPTED during the hang and the game resumes. A watchdog fix is viable.
+- **Paralysis is innocent:** reproduced with a player who never attacked once.
+- **"Enemy turns skip for no reason" (earlier report) = same disease, other face:**
+  when the death is caught/recovers somewhere the turn just ends empty.
+- **Fix plan (M0/M1, Claude):**
+  a. Bot.js: wrap the startTurn→choose→submit chain in a catch that logs the stack
+     (worker console reaches devtools) and gracefully submits endTurn. Freeze becomes
+     a logged skipped turn. Plus a belt-and-braces bot-turn watchdog (~15s) forcing
+     endTurn.
+  b. Repro once more with (a) in place → stack names the exact line → root-fix the
+     candidate generation/validation mismatch.
+  c. Then revisit why the bot passes from spawn against a distant lone enemy
+     (mission feel bug even without the crash).
+- **Repro recipe (fresh account, dev bypass):** open c1-m4, Fight (auto squad = lone
+  Enchantress), pass every player turn (`Tactics.game.pass()` on a 2.5s interval);
+  hang typically arrives within 20 turns. Tactics.game is set after the "Click here
+  to play!" gate click.
 
 ## Fire in the Ranks shows "Defeat. Good practice." on a win
 - **Status:** open; "Good practice" wording = the SCRIMMAGE branch of onGameEnd, so
