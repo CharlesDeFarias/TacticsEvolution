@@ -46,6 +46,6 @@ can only be judged by running the game in a browser. Those stay with Charles + C
 | 021 | Campaign data cross-check vs unitData | Done (merged) |
 | 022 | dev-doctor diagnosis script | Done (merged) |
 | 023 | SPIKE: headless GameState under node:test | Done (Claude; found+fixed the freeze) |
-| 024 | dev-doctor refinement (false positive + --json) | Open |
-| 025 | mirror-assets --verify mode | Open |
-| 026 | AGENTS.md §3 architecture refresh | Open |
+| 024 | dev-doctor refinement (false positive + --json) | Done (Claude) |
+| 025 | mirror-assets --verify mode | Done (Claude) |
+| 026 | AGENTS.md §3 architecture refresh | Done (Claude) |

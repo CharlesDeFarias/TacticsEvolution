@@ -1,6 +1,6 @@
 # 026 — AGENTS.md §3 architecture map refresh (docs only)
 
-**Status:** Open
+**Status:** Done (executed by Claude)
 **Branch:** `codex/agents-architecture-refresh`
 **Verifiable without a browser:** yes (docs only; suite untouched-green)
 

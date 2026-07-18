@@ -25,39 +25,64 @@ test('diagnose reports one missing container', () => {
   });
 });
 
-test('diagnose reports an unreachable campaign page', () => {
+test('diagnose reports an unreachable campaign page without blaming a crash', () => {
   assert.deepEqual(diagnose({
     daemonUp: true,
     containers: runningContainers,
     httpStatus: null,
+    logTail: 'Building assets and watching for file changes...',
   }), {
     verdict: 'Campaign server is not answering.',
-    remedy: 'app crashed; check: docker logs tactics-app',
+    remedy: 'check: docker logs tactics-app (it may still be compiling; re-run doctor in a minute)',
   });
 });
 
-test('diagnose reports an HTTP error from the campaign page', () => {
-  assert.deepEqual(diagnose({
-    daemonUp: true,
-    containers: runningContainers,
-    httpStatus: 500,
-  }), {
-    verdict: 'Campaign server is not answering (HTTP 500).',
-    remedy: 'app crashed; check: docker logs tactics-app',
-  });
-});
-
-test('diagnose reports app crash signatures in the log tail', () => {
-  for (const logTail of [ 'Error: boom', 'No sets remain', 'process exit 1' ])
+test('diagnose blames a crash only when HTTP is dead AND the log shows one', () => {
+  for (const logTail of [ 'Error: boom\n  at src/server.js:1', 'boot: No sets remain for Campaign', 'UnhandledPromiseRejection: oops' ]) {
     assert.deepEqual(diagnose({
       daemonUp: true,
       containers: runningContainers,
-      httpStatus: 200,
+      httpStatus: null,
       logTail,
     }), {
-      verdict: 'App log contains a crash signature.',
-      remedy: 'check: docker logs tactics-app',
+      verdict: 'Campaign server is not answering and the log shows a crash.',
+      remedy: 'app crashed; check: docker logs tactics-app',
     });
+    assert.deepEqual(diagnose({
+      daemonUp: true,
+      containers: runningContainers,
+      httpStatus: 500,
+      logTail,
+    }), {
+      verdict: 'Campaign server is not answering (HTTP 500) and the log shows a crash.',
+      remedy: 'app crashed; check: docker logs tactics-app',
+    });
+  }
+});
+
+test('healthy HTTP is never overridden by log-tail noise (2026-07-17 false positive)', () => {
+  // Benign lines that used to trip the old bare-word "Error" signature.
+  const benign = 'client error report: TypeError: handler is not a function (reported)\ncompiled successfully';
+  assert.deepEqual(diagnose({
+    daemonUp: true,
+    containers: runningContainers,
+    httpStatus: 200,
+    logTail: benign,
+  }), {
+    verdict: 'Server healthy.',
+    remedy: 'if the page still looks empty it is browser cache: hard-reload.',
+  });
+
+  // A REAL stack at line start with healthy HTTP demotes to a note, never a crash verdict.
+  const withRealError = 'Error: boom\n  at x\ncompiled successfully';
+  const result = diagnose({
+    daemonUp: true,
+    containers: runningContainers,
+    httpStatus: 200,
+    logTail: withRealError,
+  });
+  assert.match(result.verdict, /^Server healthy\./);
+  assert.match(result.verdict, /log tail mentions errors/);
 });
 
 test('diagnose reports missing compile freshness from an empty log tail', () => {

@@ -102,14 +102,31 @@ save/progress — never do it without explicit instruction.
 - `src/client/GameClient.js` — two campaign request wrappers (rest upstream).
 - `src/campaign-app.js` + `static/campaign.html` + `src/campaign.scss` — the campaign page
   (map, briefing, battle launch, scrimmage). Client-side; needs a rebuild to see.
+- `src/tactics/campaignClientLogic.js` — pure client squad seeding (auto-loadout,
+  random squads). Import-free, tested.
 - `src/components/Modal/UnitInfo.js` + `.scss`, `src/tactics/unitInfoButton.js` — the
   in-game unit-guide overlay (all game modes).
-- `test/*.test.js` — the node:test suite.
+- `game_types.json` fork additions: `campaign` AND `campaignScrimmage` (both
+  `archived:true`, internal-only). Each keeps Knight `included:1` + one valid default
+  set — that is what keeps boot-time set validation alive (see §5).
+- `scripts/mirror-assets.mjs` (CDN asset mirror + `--dry-run`/`--verify`; network runs
+  are Claude's lane) and `scripts/dev-doctor.mjs` (`npm run doctor` — one-command
+  diagnosis of the dead-server/stale-cache failure chain).
+- `test/*.test.js` — the node:test suite. Data guards: map-layout lint, player-copy
+  dash lint, campaign-data cross-check vs unitData, full-progression simulation,
+  boot-parity for both fork game types. Plus a HEADLESS battle harness
+  (`test/headless-bot.test.js`): GameState + Bot run under plain node with seeded
+  randomness — use it for bot/engine regression tests.
 
 **Upstream engine (shared, fragile — surgical edits only, human-verified):**
 - `src/tactics/Game.js`, `GameState.js`, `Board.js`, `Unit.js`, `Unit/*.js`, `Bot.js`,
   `botFactory.js` — core game loop, rendering, unit behavior, AI. Our only edits here are
-  tiny and marked (e.g. `ATTACK_SPEED_CAP` in `Game.js`, difficulty in `botFactory.js`).
+  tiny and marked (e.g. `ATTACK_SPEED_CAP` in `Game.js`, difficulty in `botFactory.js`,
+  aAll attack fix + turn safety net in `Bot.js`).
+- **Local battles run in a WEB WORKER** (`src/ww.js` entry → `LocalTransport._worker`).
+  A page's `game.state` is a transport facade; the authoritative GameState AND the Bot
+  live inside the worker. Errors there are invisible to the page (see the bot-freeze
+  diagnosis in docs/known-bugs.md — this fact cost a debugging session to discover).
 - `src/components/Modal/SetBuilder.js`, `UnitPicker.js`, `Modal.js` — shared UI used by
   the lobby too; changes here can break the lobby. Verify both paths.
 

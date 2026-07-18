@@ -23,7 +23,12 @@ const toContainerSet = containers => {
 };
 
 const hasFreshCompile = logTail => /compiled successfully/i.test(logTail ?? '');
-const hasCrashSignature = logTail => /\b(Error|No sets remain|exit(?:ed)?)\b/i.test(logTail ?? '');
+// Process-fatal patterns only: a thrown stack at line start, boot fail-fasts, and
+// port conflicts. The bare word "error" mid-line is often a benign client report
+// the server logged, so it must NOT match (2026-07-17 false positive).
+const hasCrashSignature = logTail =>
+  /^\s*(?:[A-Za-z]*Error|ServerError):|\bNo sets remain\b|\bUnhandled(?:PromiseRejection| promise rejection| exception)?\b|\bCannot find module\b|\bEADDRINUSE\b/im
+    .test(logTail ?? '');
 
 export function diagnose({ daemonUp, containers = [], httpStatus = null, logTail = '' } = {}) {
   if (!daemonUp)
@@ -40,26 +45,34 @@ export function diagnose({ daemonUp, containers = [], httpStatus = null, logTail
       remedy: 'run: docker compose up -d',
     };
 
-  if (httpStatus !== 200)
+  if (httpStatus !== 200) {
+    // A crash signature explains WHY the server is dead; without one, still dead.
+    if (hasCrashSignature(logTail))
+      return {
+        verdict: httpStatus
+          ? `Campaign server is not answering (HTTP ${httpStatus}) and the log shows a crash.`
+          : 'Campaign server is not answering and the log shows a crash.',
+        remedy: 'app crashed; check: docker logs tactics-app',
+      };
     return {
       verdict: httpStatus ? `Campaign server is not answering (HTTP ${httpStatus}).` : 'Campaign server is not answering.',
-      remedy: 'app crashed; check: docker logs tactics-app',
+      remedy: 'check: docker logs tactics-app (it may still be compiling; re-run doctor in a minute)',
     };
+  }
 
-  if (hasCrashSignature(logTail))
-    return {
-      verdict: 'App log contains a crash signature.',
-      remedy: 'check: docker logs tactics-app',
-    };
+  // HTTP is healthy from here down. Log-tail noise must never override that.
+  const note = hasCrashSignature(logTail)
+    ? ' (log tail mentions errors; server is healthy, likely client error reports)'
+    : '';
 
   if (!hasFreshCompile(logTail))
     return {
-      verdict: 'Server answers, but the bundle freshness signal is missing.',
+      verdict: 'Server answers, but the bundle freshness signal is missing.' + note,
       remedy: "run: docker compose restart app, wait for 'compiled successfully', then hard-reload (Ctrl+Shift+R)",
     };
 
   return {
-    verdict: 'Server healthy.',
+    verdict: 'Server healthy.' + note,
     remedy: 'if the page still looks empty it is browser cache: hard-reload.',
   };
 }
@@ -129,7 +142,14 @@ const collectDiagnostics = async () => {
 };
 
 const main = async () => {
-  const diagnosis = diagnose(await collectDiagnostics());
+  const diagnostics = await collectDiagnostics();
+  const diagnosis = diagnose(diagnostics);
+
+  if (process.argv.includes('--json')) {
+    console.log(JSON.stringify({ ...diagnosis, probes: diagnostics }, null, 2));
+    return;
+  }
+
   console.log(`Verdict: ${diagnosis.verdict}`);
   console.log(`Remedy: ${diagnosis.remedy}`);
 };

@@ -1,6 +1,6 @@
 # 025 — mirror-assets --verify mode (M2 prep)
 
-**Status:** Open
+**Status:** Done (executed by Claude)
 **Branch:** `codex/mirror-verify-mode`
 **Verifiable without a browser:** yes (pure logic tested; network stays Claude's lane)
 

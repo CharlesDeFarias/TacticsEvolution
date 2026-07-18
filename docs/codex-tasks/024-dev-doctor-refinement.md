@@ -1,6 +1,6 @@
 # 024 — dev-doctor refinement: kill the false positive + --json
 
-**Status:** Open
+**Status:** Done (executed by Claude)
 **Branch:** `codex/dev-doctor-refinement`
 **Verifiable without a browser:** yes
 
