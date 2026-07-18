@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import {
   indexCampaign, availableMissionIds, validateLoadout, rewardsFor,
 } from '../src/server/campaign/logic.js';
@@ -64,6 +65,45 @@ test('indexCampaign accepts valid chains with any-of branches', () => {
 
 test('indexCampaign rejects non-standard win conditions', () => {
   assert.throws(() => indexCampaign([ { ...missions[0], winCondition:{type:'survive'} } ]), /win/i);
+});
+
+test('indexCampaign rejects missing or unnamed enemies', () => {
+  assert.throws(() => indexCampaign([ { ...missions[0], enemy:undefined } ]), /enemy/i);
+  assert.throws(() => indexCampaign([
+    { ...missions[0], enemy:{ ...missions[0].enemy, name:'' } },
+  ]), /enemy/i);
+});
+
+test('indexCampaign rejects missing or empty enemy units', () => {
+  assert.throws(() => indexCampaign([
+    { ...missions[0], enemy:{ name:'E1', ai:{difficulty:'easy'} } },
+  ]), /enemy/i);
+  assert.throws(() => indexCampaign([
+    { ...missions[0], enemy:{ ...missions[0].enemy, units:[] } },
+  ]), /enemy/i);
+});
+
+test('indexCampaign rejects malformed enemy unit entries', () => {
+  assert.throws(() => indexCampaign([
+    { ...missions[0], enemy:{ ...missions[0].enemy, units:[ { assignment:[5,2] } ] } },
+  ]), /enemy/i);
+  assert.throws(() => indexCampaign([
+    { ...missions[0], enemy:{ ...missions[0].enemy, units:[ { type:'Knight' } ] } },
+  ]), /enemy/i);
+  assert.throws(() => indexCampaign([
+    { ...missions[0], enemy:{ ...missions[0].enemy, units:[ { type:'Knight', assignment:'bad' } ] } },
+  ]), /enemy/i);
+});
+
+test('indexCampaign rejects invalid enemy ai difficulty', () => {
+  assert.throws(() => indexCampaign([
+    { ...missions[0], enemy:{ ...missions[0].enemy, ai:{difficulty:'wild'} } },
+  ]), /difficulty/i);
+});
+
+test('indexCampaign accepts the real campaign enemy blocks', async () => {
+  const campaignMissions = JSON.parse(await readFile(new URL('../src/data/files/game/campaign.json', import.meta.url)));
+  assert.doesNotThrow(() => indexCampaign(campaignMissions));
 });
 
 test('indexCampaign rejects missing rewards data', () => {
