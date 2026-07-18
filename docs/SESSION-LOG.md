@@ -146,3 +146,17 @@ review (spec + code quality), E2E-verified in browser, and **merged to `master`*
   teaching module, tutorial briefings, unit-info ⓘ overlay in ALL game modes, scrimmage
   vs AI (no rewards), native gold/bronze theme, 3x/4x speed + campaign 2x default.
 - Specs: `docs/superpowers/specs/`. Plans: `docs/superpowers/plans/`.
+
+## 2026-07-18 (Fable session, continued): M0 closed, M1 shipped, both freeze bugs dead
+- M0 Claude lane done: SW localhost bypass (stale-bundle dance over), battle hotkeys
+  (A phase ring + Space confirm/armed pass, aAll-aware), briefing copy fix.
+- Root-caused + fixed BOTH long-standing bugs: (1) bot freeze = targeted attacks
+  submitted for aAll units, rejected by validateAttackAction, rejection swallowed in
+  the worker (fix: strip target + turn safety net; seeded headless regression test);
+  (2) Defeat-on-win + residual stalls = randomFirstTurn rotating the team array,
+  swapping sides in half of launches vs hardcoded PLAYER_TEAM_ID (fix: pin sides,
+  enemy = team 0). Headless GameState harness born from the 023 spike made both
+  findable. Charles's clean-win confirm pending; then strip DIAG from popups.
+- M1 refactor shipped same session: campaign-app.js -> src/campaign/ six-module split,
+  launchers unified, A/B-verified against master in browser. 006 closed superseded.
+- Codex weekly limit hit; Claude executed 023-026 solo. Suite at 72.

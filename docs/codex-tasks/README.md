@@ -28,7 +28,7 @@ can only be judged by running the game in a browser. Those stay with Charles + C
 | 003 | `campaign` game type + boot-validation regression test | Done (merged) |
 | 004 | Teaching content: golems + DragonTyrant | Done (merged) |
 | 005 | Teaching content: the remaining roster | Done (merged) |
-| 006 | Extract briefing/map helpers from campaign-app.js | ON HOLD (respec pending after the M1 refactor; see docs/PLAN.md) |
+| 006 | Extract briefing/map helpers from campaign-app.js | Closed (superseded by the M1 refactor: src/campaign/ modules) |
 | 007 | Campaign progression regression test | Done (merged) |
 | 008 | Mission reachability validation in indexCampaign | Done (merged) |
 | 009 | PlayerCampaign model tests | Done (merged) |

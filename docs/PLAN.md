@@ -57,15 +57,14 @@ instrumented.
 - Charles: replay c1-m3 once post-restart, report DIAG or its absence; F12 screenshot
   if the stuck-turn freeze recurs.
 
-### M1 — The heavy refactor (green-lit 2026-07-17)
-Exit: `campaign-app.js` (767 lines, ~14 jobs) split into focused modules with the same
-behavior; stuck-turn instrumentation built in; task 006 respec'd against the new shape.
-- Claude lane, one focused push: extract briefing/map render, squad flow, game-runner
-  (startGame/onGameEnd), and connection/bootstrap into separate modules; kill the
-  launchMission/launchScrimmage ~90% duplication; add an on-demand battle-state dump
-  (for the freeze bug) while inside the game-runner code.
-- Codex afterward: 006-respec extraction/tests on the new modules.
-- NO new features ride along. Master stays playable at every commit.
+### M1 — The heavy refactor — DONE 2026-07-18
+`campaign-app.js` (834 lines, ~14 jobs) split into `src/campaign/` modules: context
+(shared state), connection, mapView, briefingView, squadFlow, battle (which unified
+launchMission/launchScrimmage into one launchBattle). Entry point is ~115 lines of
+bootstrap + delegation. Behavior-identical: verified by A/B against pre-refactor master
+in the browser (map, briefing, builder open/cancel, battle launch, full game run).
+Task 006 closed as superseded. The freeze instrumentation goal became moot: both
+freeze-class bugs were root-caused and fixed in M0 (see known-bugs.md).
 
 ### M2 — Asset independence
 Exit: game runs fully from locally mirrored assets; upstream CDN can die without
