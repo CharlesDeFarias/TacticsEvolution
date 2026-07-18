@@ -160,3 +160,6 @@ review (spec + code quality), E2E-verified in browser, and **merged to `master`*
 - M1 refactor shipped same session: campaign-app.js -> src/campaign/ six-module split,
   launchers unified, A/B-verified against master in browser. 006 closed superseded.
 - Codex weekly limit hit; Claude executed 023-026 solo. Suite at 72.
+- M2 first half DONE same session: mirror run fetched 42/42 assets (37 atlases + 5
+  sounds, 5.1 MB, textures embedded base64 so fully self-contained), --verify clean,
+  gitignore holding. Remaining M2: env-override + local static serving + browser proof.
