@@ -96,6 +96,56 @@ var buttons = {
 };
 
 /*
+ * Battle hotkeys: A cycles the phase ring (move > attack > turn > end turn),
+ * Space confirms (executes a painted attack target, or the armed end turn).
+ * End turn is a virtual phase: A arms the pass button, Space fires it.
+ */
+let passArmed = false;
+function disarmPass() {
+  if (!passArmed) return;
+  passArmed = false;
+  $('BUTTON[name=pass]').removeClass('ready');
+}
+
+$(document).on('keydown', event => {
+  if (!game || gameEnded || !game.isMyTurn) return;
+  if ($(event.target).is('INPUT, TEXTAREA, SELECT')) return;
+  if (document.querySelector('.popup')) return;
+
+  const key = event.key;
+  if (key === ' ') {
+    event.preventDefault();
+    if (passArmed) {
+      disarmPass();
+      game.pass();
+      return;
+    }
+    const target = game.board.target;
+    if (target && typeof target.action === 'string' && target.action.startsWith('target'))
+      game.board.onTargetSelect(target);
+  } else if (key === 'a' || key === 'A') {
+    if (!game.selected) return;
+    event.preventDefault();
+    if (passArmed) {
+      disarmPass();
+      game.selectMode = 'move';
+      return;
+    }
+    const phases = [
+      [ 'move', game.canSelectMove() ],
+      [ 'attack', game.canSelectAttack() ],
+      [ 'turn', game.canSelectTurn() ],
+    ].filter(([ , can ]) => can).map(([ mode ]) => mode);
+    const current = phases.indexOf(game.selectMode);
+    if (current >= 0 && current === phases.length - 1) {
+      passArmed = true;
+      $('BUTTON[name=pass]').addClass('ready');
+    } else
+      game.selectMode = phases[current + 1] ?? phases[0] ?? 'move';
+  }
+});
+
+/*
  * jQuery 1.12 does not recognize async functions as functions ($.isFunction
  * fails on them), so $(asyncFn) is silently treated as a selector and never
  * runs. Register a sync ready callback that invokes the async init instead.
@@ -299,15 +349,16 @@ function showBriefing(mission) {
   const enemy = mission.enemy;
   const enemyUnits = enemy.units.map(u => u.type).join(', ');
   $('#briefing-title').text(mission.title);
-  $('#briefing-enemy').text(`Enemy: ${enemy.name} (${enemy.ai.difficulty}) — ${enemyUnits}`);
+  $('#briefing-enemy').text(`Enemy: ${enemy.name} (${enemy.ai.difficulty}) with ${enemyUnits}`);
 
   const loadout = mission.loadout;
   if (loadout.mode === 'scripted')
-    $('#briefing-loadout').text(`Loadout: fixed — ${loadout.units.map(u => u.type).join(', ')}`);
+    $('#briefing-loadout').text(`Your team (fixed): ${loadout.units.map(u => u.type).join(', ')}`);
   else {
     const required = (loadout.required ?? []).map(u => u.type).join(', ');
-    $('#briefing-loadout').text(
-      `Loadout: ${required ? `required ${required}, ` : ''}up to ${loadout.freeSlots} of your units (auto-picked for now)`
+    $('#briefing-loadout').text(required
+      ? `You are handed: ${required}. Add up to ${loadout.freeSlots} of your own (auto-picked for now).`
+      : `Bring up to ${loadout.freeSlots} of your units (auto-picked for now).`
     );
   }
 
@@ -681,10 +732,12 @@ async function startGame(playerUnits) {
 
   game
     .on('state-change', event => {
+      disarmPass();
       $('BUTTON[name=pass]').prop('disabled', !game.isMyTurn);
       toggleUndoButton();
     })
     .on('selectMode-change', event => {
+      disarmPass();
       const panzoom     = game.panzoom;
       const old_mode    = event.ovalue;
       const new_mode    = event.nvalue;
