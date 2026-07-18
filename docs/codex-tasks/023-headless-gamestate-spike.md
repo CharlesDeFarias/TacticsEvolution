@@ -1,6 +1,6 @@
 # 023 — SPIKE: can GameState run under node:test? (feeds the bot-freeze fix)
 
-**Status:** Open
+**Status:** Done (executed by Claude; see 023-FINDINGS.md)
 **Branch:** `codex/headless-gamestate-spike`
 **Verifiable without a browser:** yes (the deliverable is a findings report + optional test)
 

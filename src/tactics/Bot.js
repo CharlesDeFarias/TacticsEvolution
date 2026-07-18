@@ -15,7 +15,19 @@ export default class {
       if (data.team.id === this.team.id)
         // setTimeout allows other listeners to get this event before we
         // generate more events.
-        setTimeout(() => this.startTurn());
+        setTimeout(() => {
+          // A bot error must never freeze the game: pass the turn instead.
+          try {
+            this.startTurn();
+          } catch (error) {
+            console.error('Bot turn failed; passing turn.', error);
+            try {
+              this.state.submitAction({ type:'endTurn', forced:true });
+            } catch (endTurnError) {
+              console.error('Bot failed to pass turn.', endTurnError);
+            }
+          }
+        });
     };
 
     Object.assign(this, {
@@ -411,6 +423,13 @@ export default class {
         if (chosen.target === chosen.unit.assignment)
           actions.push({
             type: 'attackSpecial',
+            unit: chosen.unit,
+          });
+        else if (chosen.unit.aAll)
+          // aAll units hit everything in range; tile data is forbidden by
+          // Unit.validateAttackAction. The target was only used for scoring.
+          actions.push({
+            type: 'attack',
             unit: chosen.unit,
           });
         else
