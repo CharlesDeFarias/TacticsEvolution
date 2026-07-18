@@ -1,6 +1,7 @@
 services:
   dynamodb-local:
     container_name: tactics-dynamodb
+    restart: unless-stopped
     image: amazon/dynamodb-local
     expose:
       - '8000'
@@ -10,6 +11,7 @@ services:
     command: '-jar DynamoDBLocal.jar -sharedDb -dbPath ./data'
   app:
     image: node:22-alpine
+    restart: unless-stopped
     #build:
     #  dockerfile: Dockerfile
     #  context: .

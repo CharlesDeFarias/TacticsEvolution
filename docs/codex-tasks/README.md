@@ -44,3 +44,4 @@ can only be judged by running the game in a browser. Those stay with Charles + C
 | 019 | botDifficulty deterministic tests (respecced; rand was already injectable) | Open |
 | 020 | Enemy-block validation in indexCampaign | Done (merged) |
 | 021 | Campaign data cross-check vs unitData | Done (merged) |
+| 022 | dev-doctor diagnosis script | Open |
