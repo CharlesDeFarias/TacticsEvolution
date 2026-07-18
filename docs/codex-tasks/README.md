@@ -41,7 +41,7 @@ can only be judged by running the game in a browser. Those stay with Charles + C
 | 016 | Asset mirror script | Done (merged) |
 | 017 | `campaignScrimmage` game type (M3 prep) | Done (merged) |
 | 018 | Player-copy voice lint | Done (merged) |
-| 019 | botDifficulty deterministic tests (respecced; rand was already injectable) | Open |
+| 019 | botDifficulty deterministic tests (respecced) | Done (merged) |
 | 020 | Enemy-block validation in indexCampaign | Done (merged) |
 | 021 | Campaign data cross-check vs unitData | Done (merged) |
-| 022 | dev-doctor diagnosis script | Open |
+| 022 | dev-doctor diagnosis script | Done (merged) |

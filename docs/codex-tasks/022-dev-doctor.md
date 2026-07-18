@@ -1,6 +1,6 @@
 # 022 — dev-doctor: one-command diagnosis of the "empty campaign page" failure chain
 
-**Status:** Done (needs review) - Added dev-doctor diagnosis logic, tests, and npm script.
+**Status:** Done (merged)
 **Branch:** `codex/dev-doctor`
 **Verifiable without a browser:** yes (the diagnosis logic is a pure tested function;
 actually executing docker/http probes is Charles/Claude's lane)
