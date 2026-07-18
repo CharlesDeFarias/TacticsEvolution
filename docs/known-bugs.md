@@ -1,9 +1,20 @@
 # Known bugs (open, with repro notes)
 
-## Stuck turn / frozen board = SILENT BOT DEATH (root cause zone found 2026-07-17)
-- **Status:** DIAGNOSED via live browser repro (3 reproductions, Fable session
-  2026-07-17). Claude's lane. Fix design below; exact crashing line still to be
-  captured with instrumentation.
+## Stuck turn / frozen board = FIXED 2026-07-17 (commit a89b7f6)
+- **Status:** FIXED and verified. Root cause: `Bot.endTurn` submitted `attack` actions
+  WITH a target tile for aAll units (Cleric, Assassin, Enchantress, PoisonWisp);
+  `Unit.validateAttackAction` (Unit.js:1910) forbids tile data on aAll attacks; the 403
+  rejection was uncaught in the bot's setTimeout chain, so the turn never ended.
+  Upstream never hit it (its only bot never fields aAll units; campaign enemy comps do).
+- **Fix:** target stripped from aAll submissions (root) + bot-turn safety net (any bot
+  error logs and force-passes instead of freezing). Regression locked in
+  `test/headless-bot.test.js` (seeded deterministic repro, seed 1 = pre-fix hang at
+  turn 22). Verified in-browser post-deploy: the freeze recipe now runs to a clean end
+  with zero console errors.
+- **Open follow-up (mission feel, not a crash):** on the c1-m4 comp the bot often
+  chooses to pass from its spawn tiles against a distant lone enemy — candidate scoring
+  looks degenerate when nothing is in range. Revisit with the M5 personality work.
+- Original diagnosis notes below for history.
 - **What the player sees:** banner "Go The champion!" (the enemy-turn notice
   `Go ${teamMoniker}!`, Game.js:1640, on the trophy card whose hardcoded name is
   "Champion", Board.js:1169) + own units clickable but actions rejected = it is
