@@ -1,6 +1,6 @@
 # 017 — `campaignScrimmage` game type (M3 prep, data + boot tests)
 
-**Status:** Open
+**Status:** Done (needs review) - Added archived campaignScrimmage data with boot and roster-parity coverage.
 **Branch:** `codex/scrimmage-game-type`
 **Verifiable without a browser:** yes
 
