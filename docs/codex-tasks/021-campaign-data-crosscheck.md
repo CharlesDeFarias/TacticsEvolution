@@ -1,6 +1,6 @@
 # 021 — Campaign data cross-check vs unitData (data test only)
 
-**Status:** Open
+**Status:** Done (needs review) - Added campaign unitData/unitContent cross-checks; no existing data typos found.
 **Branch:** `codex/campaign-data-crosscheck`
 **Verifiable without a browser:** yes
 
