@@ -8,7 +8,9 @@ execution from Claude so Charles can run work in parallel. See `../../AGENTS.md`
 - Each task is **self-contained and verifiable without a browser**: explicit files to
   touch, a clear scope boundary, and a success criterion Codex can check with `npm test`
   and/or `npx tsc`.
-- Codex picks the lowest-numbered **Open** task, does exactly that, keeps `npm test` green,
+- Tasks are handed to Codex in BATCHES (up to ~6 at a time; every task in a batch is
+  file-disjoint from the others and from Claude's lane). Codex works them lowest-numbered
+  first, one branch per task, does exactly what each file says, keeps `npm test` green,
   commits on a `codex/<slug>` branch, and updates the task's status to **Done (needs
   review)** with a one-line result + any handoff note.
 - Charles/Claude review and merge.
@@ -38,3 +40,6 @@ can only be judged by running the game in a browser. Those stay with Charles + C
 | 016 | Asset mirror script | Done (merged) |
 | 017 | `campaignScrimmage` game type (M3 prep) | Open |
 | 018 | Player-copy voice lint | Open |
+| 019 | botDifficulty injectable rand + tests | Open |
+| 020 | Enemy-block validation in indexCampaign | Open |
+| 021 | Campaign data cross-check vs unitData | Open |

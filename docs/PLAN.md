@@ -21,7 +21,9 @@ milestone, not after it. Whether to expand/monetize gets decided after it exists
 - Lore is core. No full world bible yet; `docs/lore-brainstorm.md` accumulates
   decisions, and Claude asks whenever a bit of lore is crucial to establish now.
 - Full-roster campaign eventually; farming/replay incentives ignored for now.
-- Workflow: 2 lanes (Claude + one Codex task), small tasks, master always playable.
+- Workflow: 2 lanes (Claude + one Codex BATCH), master always playable. Batches beat
+  piecemeal (Charles, 07-17): hand Codex up to ~6 tasks at once, provided every task in
+  the batch is file-disjoint from the others and from Claude's active lane.
 
 ## Engine leverage discovered 2026-07-17 (changes the plan)
 
@@ -108,9 +110,11 @@ Everything the "show it and receive players" goal needs, in rough order:
   rival crews (see lore-brainstorm.md).
 
 ## Standing sequence (unchanged)
-Codex grinds one queued task ⟷ Charles+Claude design the next thing ⟷ Claude lands
-integration work Codex can't verify. One Codex task in flight; never two tasks on the
-same file; Codex tasks stay browser-free and test-verifiable.
+Codex grinds a queued BATCH (up to ~6 tasks, one branch each, worked in order) ⟷
+Charles+Claude design the next thing ⟷ Claude lands integration work Codex can't
+verify. One batch in flight; within a batch every task is file-disjoint from the others
+and from Claude's lane; Codex tasks stay browser-free and test-verifiable. Review and
+merge happen per batch, not per task.
 
 ## Deferred / not now
 Farming + replay incentives (stars, modifiers); full world bible; omnigame integration;
