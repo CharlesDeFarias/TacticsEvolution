@@ -112,6 +112,11 @@ $(document).on('keydown', event => {
   if ($(event.target).is('INPUT, TEXTAREA, SELECT')) return;
   if (document.querySelector('.popup')) return;
 
+  // aAll units auto-transition 'attack' into a 'target*' mode; treat those as
+  // the attack phase so the A-ring still advances to turn / end turn.
+  const normalizeMode = mode =>
+    typeof mode === 'string' && mode.startsWith('target') ? 'attack' : mode;
+
   const key = event.key;
   if (key === ' ') {
     event.preventDefault();
@@ -120,7 +125,9 @@ $(document).on('keydown', event => {
       game.pass();
       return;
     }
-    const target = game.board.target;
+    // Confirm a painted attack: the chosen tile, or (aAll) the unit's own tile.
+    const target = game.board.target
+      ?? (game.selected && game.selected.assignment);
     if (target && typeof target.action === 'string' && target.action.startsWith('target'))
       game.board.onTargetSelect(target);
   } else if (key === 'a' || key === 'A') {
@@ -136,7 +143,7 @@ $(document).on('keydown', event => {
       [ 'attack', game.canSelectAttack() ],
       [ 'turn', game.canSelectTurn() ],
     ].filter(([ , can ]) => can).map(([ mode ]) => mode);
-    const current = phases.indexOf(game.selectMode);
+    const current = phases.indexOf(normalizeMode(game.selectMode));
     if (current >= 0 && current === phases.length - 1) {
       passArmed = true;
       $('BUTTON[name=pass]').addClass('ready');
