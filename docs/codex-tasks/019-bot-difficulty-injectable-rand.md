@@ -1,6 +1,6 @@
 # 019 — botDifficulty deterministic tests (RESPECCED 2026-07-17)
 
-**Status:** Open (respecced — original premise half-stale)
+**Status:** Done (needs review) - Added deterministic injected-rand coverage for bot difficulty selection bounds.
 **Branch:** `codex/bot-difficulty-tests`
 **Verifiable without a browser:** yes
 

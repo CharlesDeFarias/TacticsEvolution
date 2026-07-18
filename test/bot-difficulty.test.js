@@ -2,33 +2,67 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chooseChoiceIndex } from '../src/tactics/botDifficulty.js';
 
+function randSequence(...values) {
+  let i = 0;
+  return () => values[i++];
+}
+
 test('hard always plays the best choice', () => {
-  for (let i = 0; i < 50; i++)
-    assert.equal(chooseChoiceIndex('hard', 10), 0);
+  for (const rand of [ () => 0, () => 0.5, () => 0.99, () => assert.fail('hard should not sample rand') ])
+    assert.equal(chooseChoiceIndex('hard', 10, rand), 0);
 });
 
-test('single choice is always index 0', () => {
-  assert.equal(chooseChoiceIndex('easy', 1), 0);
+test('single choice is always index 0 for every difficulty', () => {
+  for (const difficulty of [ 'easy', 'normal', 'hard', 'unknown', undefined ])
+    assert.equal(chooseChoiceIndex(difficulty, 1, () => assert.fail('single choice should not sample rand')), 0);
 });
 
-test('normal: 70% best, else uniform over top 3', () => {
+test('normal plays the best choice below the 0.7 threshold', () => {
+  assert.equal(chooseChoiceIndex('normal', 10, () => 0), 0);
   assert.equal(chooseChoiceIndex('normal', 10, () => 0.5), 0);
-  const idx = chooseChoiceIndex('normal', 10, () => 0.9);
-  assert.equal(idx, 2);
+  assert.equal(chooseChoiceIndex('normal', 10, () => 0.699999), 0);
 });
 
-test('easy: uniform over top half, clamped to [2,5]', () => {
-  assert.equal(chooseChoiceIndex('easy', 10, () => 0.99), 4);
-  assert.equal(chooseChoiceIndex('easy', 2, () => 0.99), 1);
-  assert.equal(chooseChoiceIndex('easy', 20, () => 0.0), 0);
+test('normal samples from the alternate pool at and above the 0.7 threshold', () => {
+  for (const { choiceCount, poolSize, topIndex } of [
+    { choiceCount: 1, poolSize: 1, topIndex: 0 },
+    { choiceCount: 2, poolSize: 2, topIndex: 1 },
+    { choiceCount: 3, poolSize: 3, topIndex: 2 },
+    { choiceCount: 10, poolSize: 3, topIndex: 2 },
+  ]) {
+    assert.equal(poolSize, Math.min(3, choiceCount));
+
+    const idx = chooseChoiceIndex('normal', choiceCount, () => 0.99);
+    assert.equal(idx, topIndex);
+    assert.ok(idx >= 0);
+    assert.ok(idx < poolSize);
+  }
+
+  assert.equal(chooseChoiceIndex('normal', 10, () => 0.7), 2);
+  assert.equal(chooseChoiceIndex('normal', 10, randSequence(0.99, 0)), 0);
+  assert.equal(chooseChoiceIndex('normal', 10, randSequence(0.99, 0.999999)), 2);
+});
+
+test('easy samples from the top-half pool with min and max clamps', () => {
+  for (const { choiceCount, poolSize } of [
+    { choiceCount: 2, poolSize: 2 },
+    { choiceCount: 3, poolSize: 2 },
+    { choiceCount: 4, poolSize: 2 },
+    { choiceCount: 5, poolSize: 3 },
+    { choiceCount: 10, poolSize: 5 },
+    { choiceCount: 20, poolSize: 5 },
+  ]) {
+    assert.equal(poolSize, Math.min(choiceCount, Math.max(2, Math.min(5, Math.ceil(choiceCount / 2)))));
+    assert.equal(chooseChoiceIndex('easy', choiceCount, () => 0), 0);
+    assert.equal(chooseChoiceIndex('easy', choiceCount, () => 0.5), Math.floor(0.5 * poolSize));
+
+    const topIndex = chooseChoiceIndex('easy', choiceCount, () => 0.999999);
+    assert.equal(topIndex, poolSize - 1);
+    assert.ok(topIndex >= 0);
+    assert.ok(topIndex < poolSize);
+  }
 });
 
 test('unknown difficulty defaults to hard', () => {
   assert.equal(chooseChoiceIndex(undefined, 10, () => 0.99), 0);
-});
-
-test('boundary cases: small pools and the 0.7 threshold', () => {
-  assert.equal(chooseChoiceIndex('normal', 2, () => 0.9), 1);   // pool clamped to min(3,2)=2
-  assert.equal(chooseChoiceIndex('normal', 10, () => 0.7), 2);  // 0.7 is NOT < 0.7 -> sampled: floor(0.7*3)
-  assert.equal(chooseChoiceIndex('easy', 3, () => 0.99), 1);    // pool max(2,min(5,ceil(3/2)))=2
 });
