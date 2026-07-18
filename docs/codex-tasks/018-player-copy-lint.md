@@ -1,6 +1,6 @@
 # 018 — Player-copy voice lint (test only)
 
-**Status:** Open
+**Status:** Done (needs review) - Added dash lint coverage for unit, campaign mission, and campaign game-type copy.
 **Branch:** `codex/player-copy-lint`
 **Verifiable without a browser:** yes
 
