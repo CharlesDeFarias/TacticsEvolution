@@ -49,8 +49,11 @@ evidence/content work — sized per Codex's own self-report, §8). Every task in
 file-disjoint from the others and from Claude's lane. Within a batch, work
 lowest-numbered first, one branch per task, sequentially. **Update only your task file's
 Status line — do NOT edit the README index** (parallel branches conflict there; Claude
-syncs the index at merge). Charles starts a FRESH Codex conversation per batch with the
-protocol restated (compaction blurs old instructions in long threads). If you finish a change that still *needs*
+syncs the index at merge). Batches arrive in ONE ongoing Codex conversation (Charles's preference; fresh threads
+are clutter). Compaction-proofing lives here, not in chat history: at the START of
+EVERY batch, re-read AGENTS.md and the batch's task files from disk rather than
+trusting remembered instructions. If context feels blurry mid-batch, say so in the
+report; a fresh thread is a recovery move, not a routine. If you finish a change that still *needs*
 runtime verification, end with a copy-pasteable **handoff note** (what to rebuild, what to
 click, what "correct" looks like). Never silently assume a runtime change works.
 

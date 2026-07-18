@@ -24,9 +24,10 @@ milestone, not after it. Whether to expand/monetize gets decided after it exists
 - Workflow: 2 lanes (Claude + one Codex BATCH), master always playable. Batches beat
   piecemeal (Charles, 07-17): 3-4 tasks typical, up to 5 for pure tests/data, 1-2 for
   heavy content (per Codex's self-report, AGENTS.md §8); every task file-disjoint from
-  the others and from Claude's active lane. Fresh Codex conversation per batch. ALL
-  handoff pastes, both directions, are written through the prompt-engineering-advisor
-  skill.
+  the others and from Claude's active lane. Batches go into one ongoing Codex
+  conversation (AGENTS.md on disk is the compaction-proof protocol, re-read per batch).
+  ALL handoff pastes, both directions, are written through the
+  prompt-engineering-advisor skill.
 
 ## Engine leverage discovered 2026-07-17 (changes the plan)
 
