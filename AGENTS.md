@@ -43,8 +43,14 @@ reaches you underspecified, ask for the spec rather than guessing.
 | Browser E2E, "does it actually render/play" verification | **Charles** (drives) or **Claude Code** (Browser MCP) | Codex can't drive a browser |
 
 **Task intake:** bounded tasks for Codex live in `docs/codex-tasks/` — each has explicit
-files, a scope boundary, and a `npm test`-checkable success criterion. Pick the
-lowest-numbered open one unless told otherwise. If you finish a change that still *needs*
+files, a scope boundary, and a `npm test`-checkable success criterion. Work arrives in
+BATCHES (3-4 tasks typical, up to 5 when they're pure tests/data; 1-2 for heavy
+evidence/content work — sized per Codex's own self-report, §8). Every task in a batch is
+file-disjoint from the others and from Claude's lane. Within a batch, work
+lowest-numbered first, one branch per task, sequentially. **Update only your task file's
+Status line — do NOT edit the README index** (parallel branches conflict there; Claude
+syncs the index at merge). Charles starts a FRESH Codex conversation per batch with the
+protocol restated (compaction blurs old instructions in long threads). If you finish a change that still *needs*
 runtime verification, end with a copy-pasteable **handoff note** (what to rebuild, what to
 click, what "correct" looks like). Never silently assume a runtime change works.
 
@@ -59,6 +65,9 @@ npm test              # node:test — the full suite gate. Fast. Run this consta
 npx tsc               # typecheck + compile src/models/*.ts -> .js (gitignored output)
 node --check <file>   # syntax check a single JS file before committing
 ```
+
+**Codex/PowerShell note:** Codex's sandbox runs Windows PowerShell where `npm.ps1` is
+blocked by execution policy — use **`npm.cmd test`** (and `npx.cmd` if npx misbehaves).
 
 - `npm test` covers the **pure** campaign logic, campaign data validity, unit-content
   completeness, and bot-difficulty math. New logic should come with a test here.
@@ -166,3 +175,32 @@ save/progress — never do it without explicit instruction.
 **Open work:**
 - Milestone ladder: `docs/PLAN.md`.
 - Active defects: `docs/known-bugs.md`.
+
+---
+
+## 8. Codex runtime facts (self-report, 2026-07-17 — spec against these, don't guess)
+
+- **No real subagents.** Parallel tool calls for independent reads only; no concurrent
+  workers, no shared persistent shell. Worktrees untested. → Batches run SEQUENTIALLY,
+  one branch at a time; do not ask Codex to parallelize.
+- **Shell = Windows PowerShell.** `npm test` fails (execution policy on npm.ps1);
+  **`npm.cmd test`** works. Task specs and handoffs must say `npm.cmd test`.
+- **Git writes in the clone require sandbox escalation** + a safe-directory fix (origin
+  is the Desktop repo path). Both are in place; pushes of `codex/*` work.
+- **Shell network is restricted.** Never assign download/network-execution tasks
+  (e.g. running mirror-assets download mode). Writing network CODE is fine.
+- **Can run:** node scripts, `node --check`, `npm.cmd test`, `npx tsc`. **Cannot/must
+  not:** Docker, browsers, server-and-curl "verification" for this repo.
+- **Context compaction is real** (hit it mid-batch once). Hence: fresh conversation per
+  batch, full protocol restated, 3-4 task batches.
+- **Best spec elements** (its words): exact task order, branch names, files
+  allowed/forbidden, verification commands, prerequisite guards, TDD test cases,
+  evidence-in-commit-body rules. **Worst:** stale statuses/counts, README-index edit
+  collisions, `npm test` wording, unstated environment quirks.
+- **Its top NEEDS_CONTEXT trigger:** durable state that contradicts the spec (task file
+  vs repo reality). Keep the docs truthful; truth sweeps are load-bearing.
+- **Account:** ChatGPT Teams seat (Charles's; Vitor's seat is separate, no collab).
+
+**Handoff rule (both directions):** every copy-paste prompt between Claude and Codex is
+written through the `prompt-engineering-advisor` skill on the Claude side. No ad-hoc
+handoff prompts.

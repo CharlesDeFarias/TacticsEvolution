@@ -8,9 +8,10 @@ execution from Claude so Charles can run work in parallel. See `../../AGENTS.md`
 - Each task is **self-contained and verifiable without a browser**: explicit files to
   touch, a clear scope boundary, and a success criterion Codex can check with `npm test`
   and/or `npx tsc`.
-- Tasks are handed to Codex in BATCHES (up to ~6 at a time; every task in a batch is
-  file-disjoint from the others and from Claude's lane). Codex works them lowest-numbered
-  first, one branch per task, does exactly what each file says, keeps `npm test` green,
+- Tasks are handed to Codex in BATCHES (3-4 typical, up to 5 for pure tests/data; every
+  task file-disjoint from the others and from Claude's lane). Codex works them
+  lowest-numbered first, one branch per task, sequentially (no parallel branches — see
+  AGENTS.md §8), does exactly what each file says, keeps `npm.cmd test` green,
   commits on a `codex/<slug>` branch, and updates the task's status to **Done (needs
   review)** with a one-line result + any handoff note.
 - Charles/Claude review and merge.
