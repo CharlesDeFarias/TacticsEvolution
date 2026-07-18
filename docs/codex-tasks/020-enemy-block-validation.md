@@ -1,6 +1,6 @@
 # 020 — Enemy-block validation in indexCampaign (TDD)
 
-**Status:** Open
+**Status:** Done (needs review) - Added fail-fast enemy block validation with TDD coverage.
 **Branch:** `codex/enemy-block-validation`
 **Verifiable without a browser:** yes
 

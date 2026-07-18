@@ -6,6 +6,29 @@
 const err = (code, message) => Object.assign(new Error(message), { code });
 
 const MODES = new Set([ 'scripted', 'semi', 'free' ]);
+const AI_DIFFICULTIES = new Set([ 'easy', 'normal', 'hard' ]);
+
+const isAssignment = assignment =>
+  Array.isArray(assignment) && assignment.length === 2 && assignment.every(Number.isInteger);
+
+const validateEnemy = mission => {
+  const enemy = mission.enemy;
+  if (!enemy || typeof enemy !== 'object' || Array.isArray(enemy))
+    throw err(500, `Campaign: mission '${mission.id}' has invalid enemy`);
+  if (typeof enemy.name !== 'string' || enemy.name.trim() === '')
+    throw err(500, `Campaign: mission '${mission.id}' has invalid enemy name`);
+  if (!Array.isArray(enemy.units) || enemy.units.length === 0)
+    throw err(500, `Campaign: mission '${mission.id}' has invalid enemy units`);
+
+  for (const unit of enemy.units)
+    if (!unit || typeof unit.type !== 'string' || !isAssignment(unit.assignment))
+      throw err(500, `Campaign: mission '${mission.id}' has invalid enemy unit`);
+
+  if (enemy.ai !== undefined) {
+    if (!enemy.ai || typeof enemy.ai !== 'object' || Array.isArray(enemy.ai) || !AI_DIFFICULTIES.has(enemy.ai.difficulty))
+      throw err(500, `Campaign: mission '${mission.id}' has invalid enemy ai difficulty`);
+  }
+};
 
 const validateRewardGrant = (mission, rewardType, grant) => {
   if (!grant || typeof grant.unit !== 'string' || !Number.isInteger(grant.count) || grant.count < 1)
@@ -35,6 +58,7 @@ export function indexCampaign(missions) {
       throw err(500, `Campaign: mission '${mission.id}' has invalid loadout mode`);
     if ((mission.winCondition?.type ?? 'standard') !== 'standard')
       throw err(500, `Campaign: mission '${mission.id}' has unsupported win condition`);
+    validateEnemy(mission);
     validateRewards(mission);
     byId.set(mission.id, mission);
   }
