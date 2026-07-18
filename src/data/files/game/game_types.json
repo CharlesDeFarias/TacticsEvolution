@@ -874,6 +874,33 @@
     }
   ],
   [
+    "campaignScrimmage",
+    {
+      "name": "Campaign Scrimmage",
+      "description": "Practice with unlocked units only. No rewards, just a sandbox with sharper furniture.",
+      "customizable": true,
+      "archived": true,
+      "limits": {
+        "tiles": { "start":[0,0], "end":[10,4] },
+        "points": 20,
+        "units": {
+          "types": [
+            ["Cleric",         { "max":2,  "included":0 }],
+            ["Knight",         { "max":3,  "included":1 }],
+            ["Pyromancer",     { "max":4,  "included":0 }],
+            ["Enchantress",    { "max":2,  "included":0 }],
+            ["Scout",          { "max":2,  "included":0 }],
+            ["Assassin",       { "max":2,  "included":0 }],
+            ["BarrierWard",    { "max":2,  "included":0 }],
+            ["DarkMagicWitch", { "max":2,  "included":0 }],
+            ["LightningWard",  { "max":1,  "included":0 }]
+          ]
+        }
+      },
+      "sets": [{ "name":"Default", "units":[{ "assignment":[5,2], "type":"Knight" }] }]
+    }
+  ],
+  [
     "campaign",
     {
       "name": "Campaign",
